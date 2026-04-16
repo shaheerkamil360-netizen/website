@@ -212,22 +212,25 @@ export default function Home() {
       </nav>
 
       {/* ──── HERO ──── */}
-      <section className="section-dark noise relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden" id="hero">
-        {/* Background accent blob */}
-        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background to-transparent pointer-events-none" />
+      <section className="section-dark noise relative min-h-screen flex flex-col justify-center pt-20 pb-0 overflow-hidden" id="hero">
+        {/* Background glow */}
+        <div className="absolute -top-60 -right-60 w-[700px] h-[700px] rounded-full bg-primary/8 blur-[140px] pointer-events-none" />
+        <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-5 relative z-10">
-          <motion.div initial="hidden" animate="visible" variants={stagger}>
-            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 mb-8 px-4 py-2 bg-white/8 border border-white/10 rounded-full text-xs font-semibold text-white/80 tracking-wide" data-testid="badge-hero">
+        {/* ── Main two-column grid ── */}
+        <div className="max-w-7xl mx-auto px-5 w-full relative z-10 flex flex-col lg:grid lg:grid-cols-[1fr_480px] lg:gap-12 xl:gap-20 items-center py-16 md:py-24">
+
+          {/* ── Left: Text ── */}
+          <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col">
+            <motion.div variants={fadeUp} className="inline-flex self-start items-center gap-2 mb-8 px-4 py-2 bg-white/8 border border-white/10 rounded-full text-xs font-semibold text-white/80 tracking-wide" data-testid="badge-hero">
               <Sparkles className="w-3.5 h-3.5 text-primary" />
               {tx.heroChip}
             </motion.div>
 
             <motion.h1
               variants={fadeUp}
-              className="font-display font-black uppercase leading-[0.9] text-white text-balance"
-              style={{ fontSize: "clamp(3.8rem, 13vw, 11rem)", letterSpacing: "-0.02em" }}
+              className="font-display font-black uppercase leading-[0.88] text-white"
+              style={{ fontSize: "clamp(3.4rem, 9vw, 8rem)", letterSpacing: "-0.02em" }}
               data-testid="heading-hero"
             >
               {tx.heroLine1}<br />
@@ -235,7 +238,7 @@ export default function Home() {
               <span className="italic text-primary">{tx.heroLine3}</span>
             </motion.h1>
 
-            <motion.p variants={fadeUp} className="mt-7 text-base md:text-lg text-white/60 max-w-lg font-light leading-relaxed">
+            <motion.p variants={fadeUp} className="mt-7 text-base md:text-lg text-white/55 max-w-md font-light leading-relaxed">
               {tx.heroSub}
             </motion.p>
 
@@ -252,17 +255,57 @@ export default function Home() {
               </a>
             </motion.div>
 
-            {/* Stats */}
-            <motion.div variants={fadeUp} className="mt-16 pt-10 border-t border-white/8 grid grid-cols-2 md:grid-cols-4 gap-8">
+            {/* Stats row */}
+            <motion.div variants={fadeUp} className="mt-14 pt-8 border-t border-white/8 grid grid-cols-2 sm:grid-cols-4 gap-7">
               {tx.stats.map((s, i) => (
                 <div key={i} data-testid={`stat-${i}`}>
-                  <div className="font-display font-black text-4xl md:text-5xl text-white leading-none">{s.n}</div>
-                  <div className="text-xs text-white/50 mt-2 tracking-wide uppercase">{s.l}</div>
+                  <div className="font-display font-black text-3xl md:text-4xl text-white leading-none">{s.n}</div>
+                  <div className="text-[10px] text-white/45 mt-1.5 tracking-widest uppercase">{s.l}</div>
                 </div>
               ))}
             </motion.div>
           </motion.div>
+
+          {/* ── Right: Banner Video ── */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 30 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            transition={{ duration: 0.9, delay: 0.3, ease: [0.25, 0.46, 0.45, 0.94] }}
+            className="w-full mt-12 lg:mt-0"
+          >
+            <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/60 aspect-video lg:aspect-[9/14] bg-[#0d0d0d]" data-testid="hero-video-frame">
+              {/* Glowing red top edge */}
+              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/70 to-transparent z-20" />
+              {/* Corner badge */}
+              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10">
+                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                <span className="text-[10px] font-semibold text-white/70 tracking-wider uppercase">Live Results</span>
+              </div>
+              {/* Video element */}
+              <video
+                className="w-full h-full object-cover"
+                autoPlay
+                muted
+                loop
+                playsInline
+                preload="auto"
+                data-testid="hero-video"
+                src="/videos/nxt-media-banner.mp4"
+              >
+                <source src="/videos/nxt-media-banner.mp4" type="video/mp4" />
+              </video>
+              {/* Gradient overlay at bottom */}
+              <div className="absolute bottom-0 inset-x-0 h-20 bg-gradient-to-t from-black/60 to-transparent z-10 pointer-events-none" />
+            </div>
+            {/* Float label below video */}
+            <p className="text-center text-[11px] text-white/30 tracking-widest uppercase mt-3 font-medium">
+              {isAr ? "أعمالنا تتحدث عن نفسها" : "Our work speaks for itself"}
+            </p>
+          </motion.div>
         </div>
+
+        {/* fade to next section */}
+        <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-background to-transparent pointer-events-none z-20" />
       </section>
 
       {/* ──── MARQUEE (Red) ──── */}
