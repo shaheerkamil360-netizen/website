@@ -12,6 +12,8 @@ import logoImg from "@assets/nxtmedia_logo-06_1776359986876.png";
 import brassMonkeyImg from "@/assets/brass-monkey.png";
 import nexusImg from "@/assets/nexus.png";
 import auraPayImg from "@/assets/aura-pay.png";
+import trinityLogo from "@/assets/clients/trinity-staffing-nobg.png";
+import ampLogo from "@/assets/clients/amp-motor-tech-nobg.png";
 
 type Lang = "en" | "ar";
 
@@ -318,6 +320,67 @@ export default function Home() {
           ))}
         </div>
       </div>
+
+      {/* ──── TRUSTED BY ──── */}
+      <section className="py-16 md:py-20 bg-background border-b border-border" id="clients">
+        <div className="max-w-7xl mx-auto px-5">
+          <motion.div
+            initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }} variants={stagger}
+          >
+            <motion.p variants={fadeUp} className="text-center text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-10">
+              {isAr ? "عملاؤنا الموثوق بهم" : "Trusted by brands we're proud to work with"}
+            </motion.p>
+
+            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-8 md:gap-16 flex-wrap">
+
+              {/* Trinity Staffing Solutions */}
+              <a
+                href="https://trinitystaffingsolution.com/" target="_blank" rel="noopener noreferrer"
+                className="group flex items-center gap-3 opacity-60 hover:opacity-100 transition-all duration-300 hover:scale-105"
+                data-testid="client-trinity"
+                title="Trinity Staffing Solutions LLC"
+              >
+                <img
+                  src={trinityLogo}
+                  alt="Trinity Staffing Solutions"
+                  className="h-10 md:h-12 w-auto object-contain"
+                  style={{ filter: "brightness(0) invert(0.1)" }}
+                />
+              </a>
+
+              <div className="hidden sm:block w-px h-10 bg-border" aria-hidden="true" />
+
+              {/* AMP Motor Technologies */}
+              <a
+                href="https://ampmotortech.com/" target="_blank" rel="noopener noreferrer"
+                className="group flex items-center gap-3 opacity-60 hover:opacity-100 transition-all duration-300 hover:scale-105"
+                data-testid="client-amp"
+                title="AMP Motor Technologies"
+              >
+                <img
+                  src={ampLogo}
+                  alt="AMP Motor Technologies"
+                  className="h-10 md:h-12 w-auto object-contain"
+                  style={{ filter: "brightness(0) invert(0.1)" }}
+                />
+                <span className="font-display font-bold text-base md:text-lg uppercase tracking-wide text-foreground/70 group-hover:text-foreground transition-colors leading-tight">
+                  AMP Motor<br />Technologies
+                </span>
+              </a>
+
+              <div className="hidden sm:block w-px h-10 bg-border" aria-hidden="true" />
+
+              {/* More coming — placeholder dot row */}
+              <div className="flex items-center gap-2 opacity-30">
+                {[0,1,2].map(i => (
+                  <span key={i} className="w-1.5 h-1.5 rounded-full bg-foreground/40" />
+                ))}
+              </div>
+
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
 
       {/* ──── SERVICES ──── */}
       <section className="py-24 md:py-32 bg-background" id="services">
