@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "NXT Media"
+version = "1.0.0"
+id = "artifacts/nxt-media"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22273
+
+[services.development]
+run = "pnpm --filter @workspace/nxt-media run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/nxt-media", "run", "build" ]
+publicDir = "artifacts/nxt-media/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22273"
+BASE_PATH = "/"
