@@ -3,381 +3,189 @@ import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
-  ArrowRight, ChevronRight, CheckCircle2, Mail, MapPin, Phone,
-  Instagram, Linkedin, Facebook, Twitter, TrendingUp, Users,
-  Search, PenTool, Megaphone, Globe, Star, BarChart3, Zap, Menu, X
+  ArrowRight, ArrowUpRight, Mail, MapPin, Phone,
+  Instagram, Linkedin, Facebook, Twitter,
+  TrendingUp, Users, Search, PenTool, Megaphone,
+  Globe, Star, BarChart3, Zap, Menu, X, Sparkles
 } from "lucide-react";
 import logoImg from "@assets/nxtmedia_logo-06_1776359986876.png";
 import brassMonkeyImg from "@/assets/brass-monkey.png";
 import nexusImg from "@/assets/nexus.png";
 import auraPayImg from "@/assets/aura-pay.png";
 
-const fadeInUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.55, ease: "easeOut" } }
-};
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: { opacity: 1, transition: { staggerChildren: 0.1 } }
-};
-
 type Lang = "en" | "ar";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 24 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] } }
+};
+const stagger = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } }
+};
+
+const MARQUEE_ITEMS_EN = ["Meta Marketing", "Google Ads", "Influencer Marketing", "Content Creation", "Brand Identity", "Social Media Management", "Reels & Videos", "Web Design", "SEO & Analytics", "Paid Ads"];
+const MARQUEE_ITEMS_AR = ["تسويق ميتا", "إعلانات جوجل", "التسويق بالمؤثرين", "إنشاء المحتوى", "هوية العلامة", "إدارة السوشيال ميديا", "ريلز وفيديوهات", "تصميم المواقع", "SEO", "إعلانات مدفوعة"];
 
 const t = {
   en: {
-    navServices: "Services",
-    navWork: "Work",
-    navProcess: "Process",
-    navPricing: "Pricing",
-    navCta: "Book a Meeting",
-    badge: "Digital Partner for Pakistan & The Gulf",
-    heroH1a: "Grow Your Brand",
-    heroH1b: "Through Social Media",
-    heroSub: "We create scroll-stopping content, run high-ROI ad campaigns, and build brand identities that dominate the Pakistan and Gulf markets.",
-    heroCta1: "Start Growing",
-    heroCta2: "View Our Work",
-    iso1: "ISO 9001:2015",
-    iso2: "ISO 27001:2013",
-    iso3: "Carbon Negative",
-    iso4: "Google Partner",
-    servicesLabel: "WHAT WE DO",
-    servicesH2: "Full-Spectrum Digital Marketing",
-    servicesSub: "From content to conversions — every service you need to dominate your market.",
+    navServices: "Services", navWork: "Work", navProcess: "Process", navPricing: "Pricing",
+    navCta: "Let's Talk",
+    heroChip: "Pakistan & The Gulf's Social Media Agency",
+    heroLine1: "We Make Your",
+    heroLine2: "Brand Go",
+    heroLine3: "Viral.",
+    heroSub: "Scroll-stopping content. High-ROI ads. Brands that people actually care about.",
+    heroCta1: "Start Growing", heroCta2: "See Our Work",
+    stats: [
+      { n: "200+", l: "Brands Grown" }, { n: "4.2M+", l: "Monthly Reach" },
+      { n: "42%", l: "Avg. CPA Drop" }, { n: "6", l: "Markets" },
+    ],
+    servicesTag: "What We Do",
+    servicesH: "Every service\nyour brand needs.",
     services: [
-      {
-        title: "Meta Marketing",
-        sub: "Facebook & Instagram Ads",
-        desc: "Precision-targeted campaigns on Facebook and Instagram that convert. We manage everything — creative, audiences, budget optimization, and reporting.",
-      },
-      {
-        title: "Google Ads & PPC",
-        sub: "Search, Display & Shopping",
-        desc: "Show up at the exact moment customers are searching. We run data-driven Google campaigns that maximize every rupee and dirham of your ad budget.",
-      },
-      {
-        title: "Influencer Marketing",
-        sub: "Micro to Mega Influencers",
-        desc: "Connect your brand with trusted voices in Pakistan, UAE, KSA, and beyond. We manage influencer outreach, contracting, and campaign execution end-to-end.",
-      },
-      {
-        title: "Content Creation",
-        sub: "Reels, Posts & Stories",
-        desc: "Scroll-stopping visuals, engaging reels, and high-retention videos. Our creative team produces content that looks native to every platform.",
-      },
-      {
-        title: "Brand Identity",
-        sub: "Logo, Design & Strategy",
-        desc: "A brand is more than a logo. We craft complete visual identities — from brand guidelines and color systems to the voice that makes you unforgettable.",
-      },
-      {
-        title: "Social Media Management",
-        sub: "Daily Posting & Community",
-        desc: "Consistent, on-brand presence across all platforms. We handle scheduling, community management, hashtag strategy, and monthly performance reports.",
-      },
-      {
-        title: "Website Design & Dev",
-        sub: "Landing Pages & Full Sites",
-        desc: "High-converting websites and landing pages built for speed and results. Fully responsive, SEO-optimized, and designed to turn visitors into customers.",
-      },
-      {
-        title: "SEO & Analytics",
-        sub: "Organic Growth & Insights",
-        desc: "Rank higher, get found, and understand your audience. We build long-term organic growth strategies backed by real data and clear monthly reports.",
-      },
+      { icon: TrendingUp, title: "Meta Marketing", sub: "Facebook & Instagram Ads that convert — precision targeting, scroll-stopping creatives, and full campaign management." },
+      { icon: BarChart3, title: "Google Ads & PPC", sub: "Show up when it counts. Search, display, and shopping campaigns optimized to stretch every rupee and dirham." },
+      { icon: Users, title: "Influencer Marketing", sub: "Micro to mega. We connect you with creators your audience trusts in Pakistan, UAE, KSA, and beyond." },
+      { icon: PenTool, title: "Content Creation", sub: "Reels, posts, stories, and brand films that stop the scroll. Shot, edited, and delivered ready to post." },
+      { icon: Star, title: "Brand Identity", sub: "Logos, color systems, tone of voice, and brand guidelines. We make you look like a million bucks." },
+      { icon: Megaphone, title: "Social Media Management", sub: "Daily posting, community management, hashtag strategy — your brand stays active, consistent, and growing." },
+      { icon: Globe, title: "Website Design & Dev", sub: "Fast, beautiful websites and landing pages built to convert. Responsive, SEO-ready, and actually easy to use." },
+      { icon: Search, title: "SEO & Analytics", sub: "Rank higher. Get found. Understand your audience. Data-backed strategy with clear monthly reports." },
     ],
-    workLabel: "SELECTED WORK",
-    workH2: "Results We're Proud Of",
-    workSub: "Real campaigns. Real growth. Real impact.",
+    workTag: "Selected Work", workH: "Results we're\nproud of.",
+    workSub: "Real campaigns, real numbers.",
+    viewAll: "All Projects", readCase: "Case Study",
     works: [
-      {
-        category: "Social Media & Brand Identity",
-        title: "Brass Monkey",
-        desc: "Complete brand overhaul and social media launch for the world's first internet-controlled ice bath — growing from 0 to 50K followers in 90 days.",
-      },
-      {
-        category: "Performance Marketing, UAE",
-        title: "Aura Pay Dubai",
-        desc: "Meta and Google Ads campaign that reduced cost-per-acquisition by 42% for a UAE fintech startup entering a competitive market.",
-      },
-      {
-        category: "Influencer & Content Strategy",
-        title: "Nexus by Hexagon",
-        desc: "Regional influencer campaign across 12 creators in Pakistan and KSA, generating 4.2M impressions and 180% increase in website traffic.",
-      },
+      { cat: "Brand Identity & Social Media", title: "Brass Monkey", desc: "0 → 50K followers in 90 days. Full brand overhaul and social launch for the world's first internet-controlled ice bath.", img: brassMonkeyImg },
+      { cat: "Performance Marketing · UAE", title: "Aura Pay Dubai", desc: "−42% cost-per-acquisition. Meta + Google campaigns for a UAE fintech entering a crowded market.", img: auraPayImg },
+      { cat: "Influencer & Content Strategy", title: "Nexus by Hexagon", desc: "4.2M impressions, 180% website traffic jump. Regional influencer campaign across 12 creators in PK & KSA.", img: nexusImg },
     ],
-    viewAll: "View All Projects",
-    readCase: "Read Case Study",
-    processLabel: "HOW WE WORK",
-    processH2: "From Brief to Results",
-    processSub: "A focused process built for speed and outcomes.",
+    processTag: "How It Works", processH: "Brief to\nresults, fast.",
     process: [
-      { num: "01", title: "Discovery", desc: "We learn your brand, goals, audience, and competitive landscape in depth." },
-      { num: "02", title: "Strategy", desc: "A tailored growth plan with clear KPIs, channels, and a content blueprint." },
-      { num: "03", title: "Execution", desc: "Our team creates, launches, and manages campaigns with daily optimization." },
-      { num: "04", title: "Scale", desc: "We analyze results, double down on what works, and grow your brand month over month." },
+      { n: "01", title: "Discovery", desc: "We learn your brand, goals, and audience inside-out." },
+      { n: "02", title: "Strategy", desc: "A focused growth plan — channels, KPIs, content blueprint." },
+      { n: "03", title: "Execution", desc: "We create, launch, and optimize every single day." },
+      { n: "04", title: "Scale", desc: "Double down on what works. Grow month over month." },
     ],
-    pricingLabel: "PRICING",
-    pricingH2: "Social Media Packages",
-    pricingSub: "Transparent packages. No surprises. Flexible for AED or PKR.",
+    pricingTag: "Pricing", pricingH: "Pick your\npackage.",
+    pricingSub: "No hidden fees. Flexible in AED or PKR.",
     plans: [
-      {
-        name: "Core",
-        desc: "Establish your presence",
-        badge: null,
-        features: [
-          "2 Platforms (FB & Instagram)",
-          "Alternate-day posting",
-          "4 Static Posts / month",
-          "4 Reels / month",
-          "Ads Management",
-          "Lead Generation",
-          "Content Calendar",
-        ],
-      },
-      {
-        name: "Essential",
-        desc: "Grow with consistency",
-        badge: null,
-        features: [
-          "2 Platforms (FB & Instagram)",
-          "Alternate-day posting",
-          "10 Static Posts / month",
-          "Reels included",
-          "Ads Creative & Management",
-          "Lead Generation",
-          "Content Calendar + Reporting",
-        ],
-      },
-      {
-        name: "Elite",
-        desc: "Dominate your market",
-        badge: "MOST POPULAR",
-        features: [
-          "3 Platforms (+ LinkedIn or TikTok)",
-          "Daily posting schedule",
-          "15 Static Posts / month",
-          "10 Reels / month",
-          "Ads Creative & Management",
-          "Lead Generation Funnels",
-          "Priority Support + Reporting",
-        ],
-      },
+      { name: "Core", desc: "Establish your presence", badge: null, features: ["2 Platforms (FB & Insta)", "Alternate-day posting", "4 Static Posts/mo", "4 Reels/mo", "Ads Management", "Lead Gen", "Content Calendar"] },
+      { name: "Essential", desc: "Build real momentum", badge: null, features: ["2 Platforms (FB & Insta)", "Alternate-day posting", "10 Static Posts/mo", "Reels included", "Ads Creative + Management", "Lead Gen", "Monthly Report"] },
+      { name: "Elite", desc: "Full market domination", badge: "Most Popular", features: ["3 Platforms (+ LinkedIn or TikTok)", "Daily posting", "15 Static Posts/mo", "10 Reels/mo", "Ads Creative + Management", "Lead Gen Funnels", "Priority Support"] },
     ],
     inquire: "Inquire Now",
-    footerTagline: "Your trusted digital partner across Pakistan and the Gulf region.",
-    footerStart: "Start a Project",
-    contactTitle: "Contact Us",
-    socialTitle: "Follow Us",
-    servicesFootTitle: "Services",
+    footerLine: "Your growth partner in Pakistan and the Gulf.",
+    footerCta: "Start a Project",
+    contactTitle: "Get In Touch", servicesFootTitle: "Services",
     footerServices: ["Meta Marketing", "Google Ads", "Influencer Marketing", "Content Creation", "Brand Identity", "Web Design"],
     copyright: `© ${new Date().getFullYear()} NXT Media. All rights reserved.`,
-    privacy: "Privacy Policy",
-    terms: "Terms of Service",
+    privacy: "Privacy", terms: "Terms",
   },
   ar: {
-    navServices: "الخدمات",
-    navWork: "أعمالنا",
-    navProcess: "طريقة عملنا",
-    navPricing: "الأسعار",
-    navCta: "احجز اجتماعاً",
-    badge: "شريكك الرقمي في باكستان والخليج",
-    heroH1a: "نمِّ علامتك التجارية",
-    heroH1b: "عبر وسائل التواصل الاجتماعي",
-    heroSub: "نصنع محتوى يوقف التمرير، وننفذ حملات إعلانية بعائد استثمار مرتفع، ونبني هويات تجارية تهيمن على أسواق باكستان والخليج.",
-    heroCta1: "ابدأ النمو الآن",
-    heroCta2: "اطلع على أعمالنا",
-    iso1: "ISO 9001:2015",
-    iso2: "ISO 27001:2013",
-    iso3: "كربون سالب",
-    iso4: "شريك جوجل",
-    servicesLabel: "ما نقدمه",
-    servicesH2: "تسويق رقمي متكامل",
-    servicesSub: "من المحتوى إلى التحويلات — كل ما تحتاجه للهيمنة على سوقك.",
+    navServices: "الخدمات", navWork: "أعمالنا", navProcess: "طريقة عملنا", navPricing: "الأسعار",
+    navCta: "تحدث معنا",
+    heroChip: "وكالة السوشيال ميديا في باكستان والخليج",
+    heroLine1: "احنا نخلي",
+    heroLine2: "علامتك",
+    heroLine3: "تنفجر.",
+    heroSub: "محتوى يوقف التمرير. إعلانات بعائد مرتفع. علامات تجارية يهتم بها الناس فعلاً.",
+    heroCta1: "ابدأ النمو", heroCta2: "شوف أعمالنا",
+    stats: [
+      { n: "200+", l: "علامة نامية" }, { n: "4.2M+", l: "وصول شهري" },
+      { n: "42%", l: "خفض متوسط التكلفة" }, { n: "6", l: "أسواق" },
+    ],
+    servicesTag: "ما نقدمه",
+    servicesH: "كل خدمة\nتحتاجها علامتك.",
     services: [
-      {
-        title: "تسويق ميتا",
-        sub: "إعلانات فيسبوك وإنستجرام",
-        desc: "حملات مستهدفة بدقة على فيسبوك وإنستجرام تُحوِّل المتابعين إلى عملاء. ندير كل شيء — الإبداع والجماهير وتحسين الميزانية والتقارير.",
-      },
-      {
-        title: "إعلانات جوجل",
-        sub: "بحث وعرض وتسوق",
-        desc: "اظهر في اللحظة التي يبحث فيها عملاؤك. ندير حملات جوجل مدعومة بالبيانات لتحقيق أقصى استفادة من كل ريال وروبية.",
-      },
-      {
-        title: "التسويق عبر المؤثرين",
-        sub: "من المؤثرين الصغار إلى الكبار",
-        desc: "اربط علامتك بأصوات موثوقة في باكستان والإمارات والسعودية وما بعدها. ندير التواصل مع المؤثرين والتعاقد وتنفيذ الحملات من البداية للنهاية.",
-      },
-      {
-        title: "إنشاء المحتوى",
-        sub: "ريلز ومنشورات وستوريز",
-        desc: "مرئيات تستوقف المتابع، ريلز جذابة، ومقاطع فيديو عالية الاحتفاظ. فريقنا الإبداعي يصنع محتوى يبدو طبيعياً على كل منصة.",
-      },
-      {
-        title: "هوية العلامة التجارية",
-        sub: "شعار وتصميم واستراتيجية",
-        desc: "العلامة التجارية أكثر من مجرد شعار. نبني هويات بصرية متكاملة — من إرشادات العلامة وأنظمة الألوان إلى الصوت الذي يجعلك لا يُنسى.",
-      },
-      {
-        title: "إدارة وسائل التواصل",
-        sub: "نشر يومي وإدارة المجتمع",
-        desc: "حضور متسق وعلى العلامة عبر جميع المنصات. ندير الجدول الزمني وإدارة المجتمع واستراتيجية الهاشتاق والتقارير الشهرية.",
-      },
-      {
-        title: "تصميم وبناء المواقع",
-        sub: "صفحات هبوط ومواقع كاملة",
-        desc: "مواقع وصفحات هبوط عالية التحويل مبنية للسرعة والنتائج. متجاوبة بالكامل ومحسنة لمحركات البحث ومصممة لتحويل الزوار إلى عملاء.",
-      },
-      {
-        title: "تحسين البحث والتحليل",
-        sub: "نمو عضوي ورؤى",
-        desc: "احتل مراتب أعلى، اظهر بسهولة، وافهم جمهورك. نبني استراتيجيات نمو عضوي طويل المدى مدعومة بالبيانات الحقيقية.",
-      },
+      { icon: TrendingUp, title: "تسويق ميتا", sub: "إعلانات فيسبوك وإنستجرام تُحوِّل — استهداف دقيق، إبداعات تستوقف، وإدارة كاملة للحملات." },
+      { icon: BarChart3, title: "إعلانات جوجل", sub: "اظهر في اللحظة الصح. حملات بحث وعرض وتسوق محسّنة لتمد كل درهم وروبية." },
+      { icon: Users, title: "التسويق بالمؤثرين", sub: "من الصغير للكبير. نوصلك بمنشئي محتوى يثق بهم جمهورك في باكستان والإمارات والسعودية." },
+      { icon: PenTool, title: "إنشاء المحتوى", sub: "ريلز ومنشورات وستوريز وأفلام علامة تجارية توقف التمرير. مصوّرة ومحرّرة وجاهزة للنشر." },
+      { icon: Star, title: "هوية العلامة التجارية", sub: "شعارات وأنظمة ألوان وطريقة كلام وإرشادات العلامة. نخليك تبان بمليون دولار." },
+      { icon: Megaphone, title: "إدارة السوشيال ميديا", sub: "نشر يومي وإدارة مجتمع واستراتيجية هاشتاق — علامتك تبقى نشطة ومتسقة ونامية." },
+      { icon: Globe, title: "تصميم وبناء المواقع", sub: "مواقع وصفحات هبوط سريعة وجميلة مبنية للتحويل. متجاوبة ومحسّنة لـ SEO وسهلة فعلاً." },
+      { icon: Search, title: "SEO والتحليلات", sub: "احتل مراتب أعلى. اظهر بسهولة. افهم جمهورك. استراتيجية بالبيانات وتقارير شهرية واضحة." },
     ],
-    workLabel: "أعمال مختارة",
-    workH2: "نتائج نفخر بها",
-    workSub: "حملات حقيقية. نمو حقيقي. تأثير حقيقي.",
+    workTag: "أعمال مختارة", workH: "نتائج\nافتخر بها.",
+    workSub: "حملات حقيقية وأرقام حقيقية.",
+    viewAll: "كل المشاريع", readCase: "دراسة الحالة",
     works: [
-      {
-        category: "وسائل التواصل وهوية العلامة",
-        title: "Brass Monkey",
-        desc: "إطلاق كامل للعلامة التجارية وحملة سوشيال ميديا لأول حوض جليد متحكم به عبر الإنترنت في العالم — من 0 إلى 50 ألف متابع في 90 يوماً.",
-      },
-      {
-        category: "أداء تسويقي، الإمارات",
-        title: "Aura Pay Dubai",
-        desc: "حملة ميتا وجوجل أدز خفّضت تكلفة الاستحواذ بنسبة 42٪ لشركة فينتك ناشئة في الإمارات تدخل سوقاً تنافسياً.",
-      },
-      {
-        category: "مؤثرون واستراتيجية محتوى",
-        title: "Nexus by Hexagon",
-        desc: "حملة مؤثرين إقليمية عبر 12 منشئ محتوى في باكستان والسعودية، ولّدت 4.2 مليون ظهور وزيادة 180٪ في حركة الموقع.",
-      },
+      { cat: "هوية العلامة والسوشيال ميديا", title: "Brass Monkey", desc: "من 0 إلى 50,000 متابع في 90 يوم. إطلاق علامة كامل لأول حوض جليد متحكم به عبر الإنترنت.", img: brassMonkeyImg },
+      { cat: "أداء تسويقي · الإمارات", title: "Aura Pay Dubai", desc: "خفض تكلفة الاستحواذ 42٪. حملات ميتا وجوجل لشركة فينتك إماراتية تدخل سوقاً مزدحماً.", img: auraPayImg },
+      { cat: "مؤثرون وإستراتيجية محتوى", title: "Nexus by Hexagon", desc: "4.2 مليون ظهور وزيادة 180٪ في الموقع. حملة مؤثرين عبر 12 منشئ في باكستان والسعودية.", img: nexusImg },
     ],
-    viewAll: "عرض جميع المشاريع",
-    readCase: "اقرأ دراسة الحالة",
-    processLabel: "طريقة عملنا",
-    processH2: "من الفكرة إلى النتائج",
-    processSub: "عملية مركزة مبنية للسرعة والمخرجات.",
+    processTag: "طريقة عملنا", processH: "من الفكرة\nللنتائج بسرعة.",
     process: [
-      { num: "01", title: "الاستكشاف", desc: "نتعمق في فهم علامتك وأهدافك وجمهورك والمنافسين." },
-      { num: "02", title: "الاستراتيجية", desc: "خطة نمو مخصصة مع مؤشرات أداء واضحة وقنوات ومخطط محتوى." },
-      { num: "03", title: "التنفيذ", desc: "فريقنا يصنع الحملات وينفذها ويديرها مع تحسين يومي." },
-      { num: "04", title: "التوسع", desc: "نحلل النتائج ونضاعف ما ينجح وننمو علامتك التجارية شهراً بعد شهر." },
+      { n: "01", title: "الاستكشاف", desc: "نتعلم علامتك وأهدافك وجمهورك بعمق." },
+      { n: "02", title: "الاستراتيجية", desc: "خطة نمو مركزة — قنوات ومؤشرات ومخطط محتوى." },
+      { n: "03", title: "التنفيذ", desc: "ننشئ الحملات ونطلقها ونحسّنها كل يوم." },
+      { n: "04", title: "التوسع", desc: "نضاعف ما ينجح ونكبّر علامتك شهراً بعد شهر." },
     ],
-    pricingLabel: "الأسعار",
-    pricingH2: "باقات السوشيال ميديا",
-    pricingSub: "باقات شفافة. بدون مفاجآت. مرنة بالدرهم أو الروبية.",
+    pricingTag: "الأسعار", pricingH: "اختر\nباقتك.",
+    pricingSub: "بدون رسوم خفية. مرن بالدرهم أو الروبية.",
     plans: [
-      {
-        name: "الأساسية",
-        desc: "أسّس حضورك الرقمي",
-        badge: null,
-        features: [
-          "منصتان (فيسبوك وإنستجرام)",
-          "نشر يوم بعد يوم",
-          "4 منشورات ثابتة / شهرياً",
-          "4 ريلز / شهرياً",
-          "إدارة الإعلانات",
-          "توليد العملاء المحتملين",
-          "تقويم المحتوى",
-        ],
-      },
-      {
-        name: "المتقدمة",
-        desc: "انمُ بثبات واتساق",
-        badge: null,
-        features: [
-          "منصتان (فيسبوك وإنستجرام)",
-          "نشر يوم بعد يوم",
-          "10 منشورات ثابتة / شهرياً",
-          "ريلز مدرجة",
-          "إنشاء الإعلانات وإدارتها",
-          "توليد العملاء المحتملين",
-          "تقويم المحتوى + التقارير",
-        ],
-      },
-      {
-        name: "النخبة",
-        desc: "هيمن على سوقك",
-        badge: "الأكثر طلباً",
-        features: [
-          "3 منصات (+ لينكدإن أو تيك توك)",
-          "نشر يومي",
-          "15 منشوراً ثابتاً / شهرياً",
-          "10 ريلز / شهرياً",
-          "إنشاء الإعلانات وإدارتها",
-          "قمع توليد العملاء",
-          "دعم أولوي + تقارير",
-        ],
-      },
+      { name: "الأساسية", desc: "أسّس حضورك", badge: null, features: ["منصتان (فيسبوك وإنستجرام)", "نشر يوم بعد يوم", "4 منشورات ثابتة/شهر", "4 ريلز/شهر", "إدارة الإعلانات", "توليد عملاء", "تقويم المحتوى"] },
+      { name: "المتقدمة", desc: "ابنِ زخماً حقيقياً", badge: null, features: ["منصتان (فيسبوك وإنستجرام)", "نشر يوم بعد يوم", "10 منشورات ثابتة/شهر", "ريلز مدرجة", "إنشاء الإعلانات وإدارتها", "توليد عملاء", "تقرير شهري"] },
+      { name: "النخبة", desc: "هيمن على سوقك", badge: "الأكثر طلباً", features: ["3 منصات (+ لينكدإن أو تيك توك)", "نشر يومي", "15 منشوراً ثابتاً/شهر", "10 ريلز/شهر", "إنشاء الإعلانات وإدارتها", "قمع توليد العملاء", "دعم أولوي"] },
     ],
     inquire: "تواصل معنا",
-    footerTagline: "شريكك الرقمي الموثوق في باكستان ومنطقة الخليج.",
-    footerStart: "ابدأ مشروعك",
-    contactTitle: "تواصل معنا",
-    socialTitle: "تابعنا",
-    servicesFootTitle: "خدماتنا",
+    footerLine: "شريك نموك في باكستان والخليج.",
+    footerCta: "ابدأ مشروعك",
+    contactTitle: "تواصل معنا", servicesFootTitle: "خدماتنا",
     footerServices: ["تسويق ميتا", "إعلانات جوجل", "المؤثرون", "إنشاء المحتوى", "هوية العلامة", "تصميم المواقع"],
     copyright: `© ${new Date().getFullYear()} NXT Media. جميع الحقوق محفوظة.`,
-    privacy: "سياسة الخصوصية",
-    terms: "شروط الخدمة",
+    privacy: "سياسة الخصوصية", terms: "شروط الخدمة",
   },
 };
-
-const serviceIcons = [TrendingUp, BarChart3, Users, PenTool, Star, Megaphone, Globe, Search];
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const [menuOpen, setMenuOpen] = useState(false);
   const isAr = lang === "ar";
   const tx = t[lang];
+  const marqueeItems = isAr ? MARQUEE_ITEMS_AR : MARQUEE_ITEMS_EN;
 
   useEffect(() => {
     document.documentElement.dir = isAr ? "rtl" : "ltr";
     document.documentElement.lang = isAr ? "ar" : "en";
-    return () => {
-      document.documentElement.dir = "ltr";
-      document.documentElement.lang = "en";
-    };
+    return () => { document.documentElement.dir = "ltr"; document.documentElement.lang = "en"; };
   }, [isAr]);
 
   return (
     <div className={`min-h-screen bg-background flex flex-col overflow-x-hidden ${isAr ? "font-arabic" : ""}`}>
 
-      {/* Navigation */}
-      <nav className="fixed top-0 w-full z-50 glass transition-all duration-300" data-testid="nav-main">
-        <div className="container mx-auto px-6 h-18 flex items-center justify-between" style={{ height: "72px" }}>
-
+      {/* ──── NAV ──── */}
+      <nav className="fixed top-0 w-full z-50 nav-blur" data-testid="nav-main">
+        <div className="max-w-7xl mx-auto px-5 h-16 flex items-center justify-between">
           <Link href="/" className="flex items-center" data-testid="link-logo">
-            <img src={logoImg} alt="NXT Media" className="h-10 w-auto object-contain" />
+            <img src={logoImg} alt="NXT Media" className="h-9 w-auto object-contain" />
           </Link>
 
-          <div className="hidden md:flex items-center gap-8 text-sm font-medium text-muted-foreground">
-            <a href="#services" className="hover:text-primary transition-colors duration-200" data-testid="link-nav-services">{tx.navServices}</a>
-            <a href="#work" className="hover:text-primary transition-colors duration-200" data-testid="link-nav-work">{tx.navWork}</a>
-            <a href="#process" className="hover:text-primary transition-colors duration-200" data-testid="link-nav-process">{tx.navProcess}</a>
-            <a href="#pricing" className="hover:text-primary transition-colors duration-200" data-testid="link-nav-pricing">{tx.navPricing}</a>
+          <div className="hidden md:flex items-center gap-7 text-sm font-medium text-foreground/60">
+            {[
+              [tx.navServices, "#services"], [tx.navWork, "#work"],
+              [tx.navProcess, "#process"], [tx.navPricing, "#pricing"]
+            ].map(([label, href]) => (
+              <a key={href} href={href} className="hover:text-foreground transition-colors">{label}</a>
+            ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2.5">
             <button
-              onClick={() => setLang(lang === "en" ? "ar" : "en")}
-              className="hidden md:flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-white/15 text-muted-foreground hover:text-white hover:border-white/30 transition-all duration-200 tracking-wider uppercase"
+              onClick={() => setLang(l => l === "en" ? "ar" : "en")}
+              className="hidden md:flex items-center px-3 py-1.5 text-xs font-semibold border border-foreground/15 text-foreground/60 hover:border-primary hover:text-primary transition-all rounded-full"
               data-testid="button-lang-toggle"
             >
               {lang === "en" ? "العربية" : "English"}
             </button>
-            <Button className="hidden md:flex gap-2 rounded-sm" variant="default" data-testid="button-nav-cta">
-              {tx.navCta} <ArrowRight className="w-4 h-4" />
-            </Button>
-            <button
-              className="md:hidden p-2 text-white"
-              onClick={() => setMenuOpen(!menuOpen)}
-              data-testid="button-mobile-menu"
-            >
+            <a href="#contact">
+              <Button className="hidden md:inline-flex h-9 px-5 text-sm font-semibold rounded-full" data-testid="button-nav-cta">
+                {tx.navCta} <ArrowUpRight className="w-3.5 h-3.5 ml-1" />
+              </Button>
+            </a>
+            <button className="md:hidden p-2" onClick={() => setMenuOpen(!menuOpen)} data-testid="button-mobile-menu">
               {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
             </button>
           </div>
@@ -386,98 +194,70 @@ export default function Home() {
         <AnimatePresence>
           {menuOpen && (
             <motion.div
-              initial={{ opacity: 0, height: 0 }}
-              animate={{ opacity: 1, height: "auto" }}
-              exit={{ opacity: 0, height: 0 }}
-              className="md:hidden bg-background border-t border-white/8"
+              initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}
+              className="md:hidden bg-background border-t border-border"
             >
-              <div className="container mx-auto px-6 py-6 flex flex-col gap-5 text-base font-medium">
-                <a href="#services" onClick={() => setMenuOpen(false)} className="text-muted-foreground hover:text-primary transition-colors">{tx.navServices}</a>
-                <a href="#work" onClick={() => setMenuOpen(false)} className="text-muted-foreground hover:text-primary transition-colors">{tx.navWork}</a>
-                <a href="#process" onClick={() => setMenuOpen(false)} className="text-muted-foreground hover:text-primary transition-colors">{tx.navProcess}</a>
-                <a href="#pricing" onClick={() => setMenuOpen(false)} className="text-muted-foreground hover:text-primary transition-colors">{tx.navPricing}</a>
-                <button
-                  onClick={() => { setLang(lang === "en" ? "ar" : "en"); setMenuOpen(false); }}
-                  className="text-start text-muted-foreground hover:text-primary transition-colors"
-                  data-testid="button-lang-toggle-mobile"
-                >
+              <div className="max-w-7xl mx-auto px-5 py-5 flex flex-col gap-4 text-base font-medium">
+                {[[tx.navServices,"#services"],[tx.navWork,"#work"],[tx.navProcess,"#process"],[tx.navPricing,"#pricing"]].map(([l,h])=>(
+                  <a key={h} href={h} onClick={()=>setMenuOpen(false)} className="text-foreground/70 hover:text-primary transition-colors">{l}</a>
+                ))}
+                <button onClick={()=>{setLang(l=>l==="en"?"ar":"en");setMenuOpen(false);}} className="text-start text-foreground/70 hover:text-primary transition-colors" data-testid="button-lang-mobile">
                   {lang === "en" ? "العربية" : "English"}
                 </button>
-                <Button className="w-full rounded-sm" variant="default" data-testid="button-mobile-cta">{tx.navCta}</Button>
+                <a href="#contact"><Button className="w-full rounded-full font-semibold">{tx.navCta}</Button></a>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </nav>
 
-      {/* Hero */}
-      <section className="relative min-h-[100dvh] flex items-center pt-20 overflow-hidden" id="hero">
-        <div className="absolute inset-0 z-0">
-          <div className="absolute inset-0 bg-gradient-to-br from-primary/8 via-transparent to-transparent" />
-          <div className="absolute bottom-0 left-0 w-full h-2/3 bg-gradient-to-t from-background to-transparent" />
-          <div
-            className="absolute inset-0 opacity-[0.03]"
-            style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.8) 1px, transparent 1px)", backgroundSize: "48px 48px" }}
-          />
-        </div>
+      {/* ──── HERO ──── */}
+      <section className="section-dark noise relative pt-28 pb-16 md:pt-36 md:pb-24 overflow-hidden" id="hero">
+        {/* Background accent blob */}
+        <div className="absolute -top-40 -right-40 w-[600px] h-[600px] rounded-full bg-primary/10 blur-[120px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-full h-32 bg-gradient-to-t from-background to-transparent pointer-events-none" />
 
-        <div className="container mx-auto px-6 relative z-10 py-24 md:py-32">
-          <motion.div initial="hidden" animate="visible" variants={staggerContainer} className="max-w-5xl">
-
-            <motion.div
-              variants={fadeInUp}
-              className="inline-flex items-center gap-2 px-4 py-2 mb-10 border border-primary/25 bg-primary/8 text-primary text-xs font-semibold tracking-widest uppercase"
-              data-testid="badge-hero"
-            >
-              <span className="w-1.5 h-1.5 bg-primary rounded-full animate-pulse" />
-              {tx.badge}
+        <div className="max-w-7xl mx-auto px-5 relative z-10">
+          <motion.div initial="hidden" animate="visible" variants={stagger}>
+            <motion.div variants={fadeUp} className="inline-flex items-center gap-2 mb-8 px-4 py-2 bg-white/8 border border-white/10 rounded-full text-xs font-semibold text-white/80 tracking-wide" data-testid="badge-hero">
+              <Sparkles className="w-3.5 h-3.5 text-primary" />
+              {tx.heroChip}
             </motion.div>
 
             <motion.h1
-              variants={fadeInUp}
-              className="font-display font-black leading-[0.95] text-white mb-8 text-balance"
-              style={{ fontSize: "clamp(3rem, 10vw, 7.5rem)", letterSpacing: "-0.02em" }}
+              variants={fadeUp}
+              className="font-display font-black uppercase leading-[0.9] text-white text-balance"
+              style={{ fontSize: "clamp(3.8rem, 13vw, 11rem)", letterSpacing: "-0.02em" }}
               data-testid="heading-hero"
             >
-              {tx.heroH1a}<br />
-              <span
-                className="text-transparent"
-                style={{ WebkitTextStroke: "2px hsl(var(--primary))" }}
-              >
-                {tx.heroH1b}
-              </span>
+              {tx.heroLine1}<br />
+              {tx.heroLine2}{" "}
+              <span className="italic text-primary">{tx.heroLine3}</span>
             </motion.h1>
 
-            <motion.p
-              variants={fadeInUp}
-              className="text-lg md:text-xl text-muted-foreground mb-12 max-w-2xl text-balance font-light leading-relaxed"
-            >
+            <motion.p variants={fadeUp} className="mt-7 text-base md:text-lg text-white/60 max-w-lg font-light leading-relaxed">
               {tx.heroSub}
             </motion.p>
 
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
+            <motion.div variants={fadeUp} className="mt-9 flex flex-wrap gap-3">
               <a href="#pricing">
-                <Button size="lg" className="h-13 px-8 text-base rounded-sm font-semibold" style={{ height: "52px" }} data-testid="button-hero-primary">
-                  {tx.heroCta1} <Zap className="w-4 h-4 ml-2" />
+                <Button size="lg" className="h-12 px-7 text-sm font-semibold rounded-full" data-testid="button-hero-primary">
+                  {tx.heroCta1} <Zap className="w-4 h-4 ml-1.5" />
                 </Button>
               </a>
               <a href="#work">
-                <Button size="lg" variant="outline" className="h-13 px-8 text-base rounded-sm border-white/15 hover:bg-white/5 hover:border-white/30" style={{ height: "52px" }} data-testid="button-hero-secondary">
-                  {tx.heroCta2} <ArrowRight className="w-4 h-4 ml-2" />
+                <Button size="lg" variant="outline" className="h-12 px-7 text-sm font-semibold rounded-full border-white/20 text-white hover:bg-white/8 hover:border-white/40" data-testid="button-hero-secondary">
+                  {tx.heroCta2} <ArrowRight className="w-4 h-4 ml-1.5" />
                 </Button>
               </a>
             </motion.div>
 
-            <motion.div variants={fadeInUp} className="mt-20 flex flex-wrap gap-6 md:gap-10">
-              {[
-                { num: "200+", label: isAr ? "علامة تجارية نامية" : "Brands Grown" },
-                { num: "4.2M+", label: isAr ? "ظهور شهرياً" : "Monthly Impressions" },
-                { num: "42%", label: isAr ? "متوسط خفض التكلفة" : "Avg. CPA Reduction" },
-                { num: "6", label: isAr ? "دول في المنطقة" : "Markets Served" },
-              ].map((stat, i) => (
-                <div key={i} className="flex flex-col" data-testid={`stat-${i}`}>
-                  <span className="font-display font-black text-3xl md:text-4xl text-white leading-none">{stat.num}</span>
-                  <span className="text-xs text-muted-foreground mt-1 tracking-wide uppercase">{stat.label}</span>
+            {/* Stats */}
+            <motion.div variants={fadeUp} className="mt-16 pt-10 border-t border-white/8 grid grid-cols-2 md:grid-cols-4 gap-8">
+              {tx.stats.map((s, i) => (
+                <div key={i} data-testid={`stat-${i}`}>
+                  <div className="font-display font-black text-4xl md:text-5xl text-white leading-none">{s.n}</div>
+                  <div className="text-xs text-white/50 mt-2 tracking-wide uppercase">{s.l}</div>
                 </div>
               ))}
             </motion.div>
@@ -485,286 +265,292 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Certifications Strip */}
-      <section className="border-y border-white/6 bg-white/[0.02] py-5">
-        <div className="container mx-auto px-6 flex flex-wrap justify-center gap-6 md:gap-14 opacity-60">
-          {[tx.iso1, tx.iso2, tx.iso3, tx.iso4].map((label, i) => (
-            <div key={i} className="flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-muted-foreground">
-              <CheckCircle2 className="w-3.5 h-3.5 text-primary" /> {label}
-            </div>
+      {/* ──── MARQUEE (Red) ──── */}
+      <div className="section-red py-4 overflow-hidden" aria-hidden="true">
+        <div className={isAr ? "marquee-track-rtl" : "marquee-track"}>
+          {[...marqueeItems, ...marqueeItems].map((item, i) => (
+            <span key={i} className="whitespace-nowrap mx-6 font-display font-bold uppercase text-lg tracking-wider text-white/90">
+              {item} <span className="mx-4 text-white/40">•</span>
+            </span>
           ))}
         </div>
-      </section>
+      </div>
 
-      {/* Services */}
-      <section className="py-28 md:py-36 relative" id="services">
-        <div className="container mx-auto px-6">
-          <motion.div
-            initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }}
-            variants={fadeInUp} className="mb-16 md:mb-20"
-          >
-            <div className="text-xs font-semibold tracking-widest text-primary uppercase mb-4">{tx.servicesLabel}</div>
-            <h2
-              className="font-display font-black text-white text-balance"
-              style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 1 }}
-            >
-              {tx.servicesH2}
-            </h2>
-            <p className="text-lg text-muted-foreground mt-4 max-w-xl">{tx.servicesSub}</p>
-          </motion.div>
+      {/* ──── SERVICES ──── */}
+      <section className="py-24 md:py-32 bg-background" id="services">
+        <div className="max-w-7xl mx-auto px-5">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
+            <motion.div variants={fadeUp} className="mb-12 md:mb-16">
+              <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-primary/10 rounded-full text-xs font-semibold text-primary tracking-wide uppercase">
+                <Sparkles className="w-3 h-3" /> {tx.servicesTag}
+              </div>
+              <h2
+                className="font-display font-black uppercase text-foreground whitespace-pre-line"
+                style={{ fontSize: "clamp(2.8rem, 7vw, 6rem)", lineHeight: "0.95", letterSpacing: "-0.02em" }}
+              >
+                {tx.servicesH}
+              </h2>
+            </motion.div>
 
-          <motion.div
-            initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }}
-            variants={staggerContainer}
-            className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/6"
-          >
-            {tx.services.map((service, i) => {
-              const Icon = serviceIcons[i];
-              return (
-                <motion.div
-                  key={i}
-                  variants={fadeInUp}
-                  className="group bg-background hover:bg-card transition-colors duration-300 p-7 flex flex-col gap-5 cursor-pointer"
-                  data-testid={`card-service-${i}`}
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="w-10 h-10 flex items-center justify-center bg-primary/10 text-primary">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+              {tx.services.map((svc, i) => {
+                const Icon = svc.icon;
+                return (
+                  <motion.div
+                    key={i}
+                    variants={fadeUp}
+                    whileHover={{ y: -4 }}
+                    transition={{ duration: 0.2 }}
+                    className="group relative bg-card border border-border rounded-2xl p-6 flex flex-col gap-4 hover:border-primary/40 hover:shadow-md transition-all duration-300 cursor-pointer overflow-hidden"
+                    data-testid={`card-service-${i}`}
+                  >
+                    <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-[60px] group-hover:bg-primary/10 transition-colors duration-300" />
+                    <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <ChevronRight className="w-4 h-4 text-muted-foreground opacity-0 group-hover:opacity-100 transition-opacity -translate-x-2 group-hover:translate-x-0 duration-300 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-display font-bold text-xl text-white mb-0.5 leading-tight">{service.title}</h3>
-                    <span className="text-xs text-primary tracking-wide uppercase font-medium">{service.sub}</span>
-                  </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{service.desc}</p>
-                </motion.div>
-              );
-            })}
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Selected Work */}
-      <section className="py-28 md:py-36 bg-card/40 border-y border-white/6" id="work">
-        <div className="container mx-auto px-6">
-          <motion.div
-            initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }}
-            variants={fadeInUp}
-            className="flex flex-col md:flex-row md:items-end justify-between mb-16 md:mb-20 gap-6"
-          >
-            <div>
-              <div className="text-xs font-semibold tracking-widest text-primary uppercase mb-4">{tx.workLabel}</div>
-              <h2
-                className="font-display font-black text-white"
-                style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 1 }}
-              >
-                {tx.workH2}
-              </h2>
-              <p className="text-lg text-muted-foreground mt-4">{tx.workSub}</p>
+                    <div>
+                      <h3 className="font-display font-bold text-lg uppercase text-foreground leading-tight mb-1.5">{svc.title}</h3>
+                      <p className="text-sm text-muted-foreground leading-relaxed">{svc.sub}</p>
+                    </div>
+                    <div className="mt-auto">
+                      <span className="text-primary text-xs font-semibold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                        Learn more <ArrowRight className="w-3 h-3" />
+                      </span>
+                    </div>
+                  </motion.div>
+                );
+              })}
             </div>
-            <Button variant="outline" className="shrink-0 border-white/15 rounded-sm h-11 px-6 hover:border-primary/50" data-testid="button-view-all">
-              {tx.viewAll}
-            </Button>
           </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {[
-              { ...tx.works[0], img: brassMonkeyImg },
-              { ...tx.works[1], img: auraPayImg },
-              { ...tx.works[2], img: nexusImg },
-            ].map((work, i) => (
-              <motion.div
-                key={i}
-                initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }}
-                variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { delay: i * 0.15, duration: 0.5 } } }}
-                className="group flex flex-col"
-                data-testid={`card-work-${i}`}
-              >
-                <div className="relative aspect-[4/3] overflow-hidden bg-muted">
-                  <img
-                    src={work.img}
-                    alt={work.title}
-                    className="w-full h-full object-cover transform group-hover:scale-105 transition-transform duration-700 ease-out"
-                  />
-                  <div className="absolute inset-0 bg-primary/0 group-hover:bg-primary/10 transition-colors duration-500" />
-                  <div className="absolute top-4 left-4">
-                    <span className="text-xs font-semibold bg-background/80 backdrop-blur-sm px-3 py-1 text-primary tracking-wide uppercase">
-                      {work.category}
-                    </span>
-                  </div>
-                </div>
-                <div className="pt-6 flex flex-col flex-grow">
-                  <h3 className="font-display font-black text-2xl text-white mb-3">{work.title}</h3>
-                  <p className="text-sm text-muted-foreground leading-relaxed mb-5 flex-grow">{work.desc}</p>
-                  <button className="text-primary text-sm font-semibold flex items-center gap-2 hover:gap-3 transition-all duration-200" data-testid={`button-case-${i}`}>
-                    {tx.readCase} <ArrowRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </motion.div>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* Process */}
-      <section className="py-28 md:py-36" id="process">
-        <div className="container mx-auto px-6">
-          <motion.div
-            initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }}
-            variants={fadeInUp} className="mb-16 md:mb-20 text-center"
-          >
-            <div className="text-xs font-semibold tracking-widest text-primary uppercase mb-4">{tx.processLabel}</div>
-            <h2
-              className="font-display font-black text-white"
-              style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 1 }}
-            >
-              {tx.processH2}
-            </h2>
-            <p className="text-lg text-muted-foreground mt-4 max-w-xl mx-auto">{tx.processSub}</p>
-          </motion.div>
+      {/* ──── MARQUEE 2 (Dark) ──── */}
+      <div className="section-dark py-3 overflow-hidden" aria-hidden="true">
+        <div className={isAr ? "marquee-track" : "marquee-track-rtl"}>
+          {[...marqueeItems, ...marqueeItems].map((item, i) => (
+            <span key={i} className="whitespace-nowrap mx-6 font-display font-bold uppercase text-base tracking-wider text-white/30">
+              {item} <span className="mx-4 text-white/15">✦</span>
+            </span>
+          ))}
+        </div>
+      </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-0 relative">
-            <div className="hidden md:block absolute top-10 left-0 w-full h-px bg-white/8" />
-            {tx.process.map((step, i) => (
-              <motion.div
-                key={i}
-                initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }}
-                variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { delay: i * 0.15, duration: 0.5 } } }}
-                className="relative px-6 md:px-8 pt-6 md:pt-0 pb-8"
-                data-testid={`step-process-${i}`}
-              >
-                <div
-                  className="w-20 h-20 mb-6 bg-background border border-white/10 flex items-center justify-center text-2xl font-display font-black text-primary relative z-10 md:mx-auto"
-                  style={{ boxShadow: "0 0 0 1px rgba(232,40,26,0.15), inset 0 0 20px rgba(232,40,26,0.03)" }}
+      {/* ──── WORK ──── */}
+      <section className="py-24 md:py-32 bg-background" id="work">
+        <div className="max-w-7xl mx-auto px-5">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
+            <motion.div variants={fadeUp} className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-5">
+              <div>
+                <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-primary/10 rounded-full text-xs font-semibold text-primary tracking-wide uppercase">
+                  <Sparkles className="w-3 h-3" /> {tx.workTag}
+                </div>
+                <h2
+                  className="font-display font-black uppercase text-foreground whitespace-pre-line"
+                  style={{ fontSize: "clamp(2.8rem, 7vw, 6rem)", lineHeight: "0.95", letterSpacing: "-0.02em" }}
                 >
-                  {step.num}
-                </div>
-                <h3 className="font-display font-bold text-xl text-white mb-3 md:text-center">{step.title}</h3>
-                <p className="text-sm text-muted-foreground leading-relaxed md:text-center">{step.desc}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Pricing */}
-      <section className="py-28 md:py-36 bg-card/40 border-y border-white/6" id="pricing">
-        <div className="container mx-auto px-6">
-          <motion.div
-            initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }}
-            variants={fadeInUp} className="mb-16 md:mb-20 text-center"
-          >
-            <div className="text-xs font-semibold tracking-widest text-primary uppercase mb-4">{tx.pricingLabel}</div>
-            <h2
-              className="font-display font-black text-white"
-              style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 1 }}
-            >
-              {tx.pricingH2}
-            </h2>
-            <p className="text-lg text-muted-foreground mt-4 max-w-xl mx-auto">{tx.pricingSub}</p>
-          </motion.div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-white/6 max-w-5xl mx-auto">
-            {tx.plans.map((plan, i) => (
-              <motion.div
-                key={i}
-                initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }}
-                variants={{ hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { delay: i * 0.15, duration: 0.5 } } }}
-                className={`relative flex flex-col p-8 ${plan.badge ? "bg-primary/8 border-t-2 border-primary" : "bg-background"}`}
-                data-testid={`card-pricing-${i}`}
-              >
-                {plan.badge && (
-                  <div className="absolute -top-px left-0 right-0 flex justify-center">
-                    <span className="bg-primary text-white text-xs font-bold px-4 py-1 tracking-widest uppercase">{plan.badge}</span>
-                  </div>
-                )}
-                {plan.badge && <div className="h-4" />}
-                <h3 className="font-display font-black text-2xl text-white mb-1">{plan.name}</h3>
-                <p className="text-sm text-muted-foreground mb-8">{plan.desc}</p>
-                <div className="border-b border-white/8 mb-8" />
-                <ul className="space-y-3.5 mb-10 flex-grow">
-                  {plan.features.map((feat, j) => (
-                    <li key={j} className="flex items-start gap-3 text-sm">
-                      <ChevronRight className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                      <span className="text-muted-foreground">{feat}</span>
-                    </li>
-                  ))}
-                </ul>
-                <Button
-                  variant={plan.badge ? "default" : "outline"}
-                  className={`w-full h-11 rounded-sm font-semibold ${!plan.badge ? "border-white/15 hover:border-primary/50" : ""}`}
-                  data-testid={`button-pricing-${i}`}
-                >
-                  {tx.inquire}
-                </Button>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="bg-background border-t border-white/8 pt-20 pb-10" id="contact">
-        <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
-            <div className="lg:col-span-2">
-              <Link href="/" className="inline-block mb-6" data-testid="link-footer-logo">
-                <img src={logoImg} alt="NXT Media" className="h-10 w-auto object-contain" />
-              </Link>
-              <p className="text-base text-muted-foreground max-w-sm mb-8 leading-relaxed">{tx.footerTagline}</p>
-              <Button size="lg" className="rounded-sm h-12 px-7 font-semibold" data-testid="button-footer-cta">
-                {tx.footerStart} <ArrowRight className="w-4 h-4 ml-2" />
+                  {tx.workH}
+                </h2>
+                <p className="text-muted-foreground mt-3 text-base">{tx.workSub}</p>
+              </div>
+              <Button variant="outline" className="shrink-0 rounded-full h-10 px-6 text-sm border-foreground/20 hover:border-primary/50" data-testid="button-view-all">
+                {tx.viewAll} <ArrowUpRight className="w-4 h-4 ml-1" />
               </Button>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+              {tx.works.map((work, i) => (
+                <motion.div
+                  key={i}
+                  variants={fadeUp}
+                  whileHover={{ y: -5 }}
+                  transition={{ duration: 0.2 }}
+                  className="group bg-card border border-border rounded-2xl overflow-hidden hover:border-primary/30 hover:shadow-lg transition-all duration-300"
+                  data-testid={`card-work-${i}`}
+                >
+                  <div className="relative aspect-[4/3] overflow-hidden bg-muted">
+                    <img src={work.img} alt={work.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" />
+                    <div className="absolute inset-0 bg-foreground/0 group-hover:bg-foreground/10 transition-colors duration-500" />
+                  </div>
+                  <div className="p-6 flex flex-col gap-3">
+                    <span className="text-xs text-primary font-semibold tracking-wide uppercase">{work.cat}</span>
+                    <h3 className="font-display font-black text-2xl uppercase text-foreground leading-tight">{work.title}</h3>
+                    <p className="text-sm text-muted-foreground leading-relaxed flex-grow">{work.desc}</p>
+                    <button className="text-sm font-semibold text-primary flex items-center gap-1.5 hover:gap-2.5 transition-all duration-200 mt-1" data-testid={`button-case-${i}`}>
+                      {tx.readCase} <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ──── PROCESS ──── */}
+      <section className="section-dark noise py-24 md:py-32 relative overflow-hidden" id="process">
+        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-primary/6 blur-[100px] pointer-events-none rounded-full" />
+        <div className="max-w-7xl mx-auto px-5 relative z-10">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
+            <motion.div variants={fadeUp} className="mb-14 text-center">
+              <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-white/8 border border-white/10 rounded-full text-xs font-semibold text-white/60 tracking-wide uppercase">
+                <Sparkles className="w-3 h-3 text-primary" /> {tx.processTag}
+              </div>
+              <h2
+                className="font-display font-black uppercase text-white whitespace-pre-line"
+                style={{ fontSize: "clamp(2.8rem, 7vw, 6rem)", lineHeight: "0.95", letterSpacing: "-0.02em" }}
+              >
+                {tx.processH}
+              </h2>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+              {tx.process.map((step, i) => (
+                <motion.div
+                  key={i}
+                  variants={fadeUp}
+                  className="group relative bg-white/4 border border-white/8 rounded-2xl p-7 hover:bg-white/7 hover:border-primary/30 transition-all duration-300"
+                  data-testid={`step-process-${i}`}
+                >
+                  <div className="font-display font-black text-6xl text-primary/20 leading-none mb-4 group-hover:text-primary/35 transition-colors">{step.n}</div>
+                  <h3 className="font-display font-bold text-xl uppercase text-white mb-3">{step.title}</h3>
+                  <p className="text-sm text-white/50 leading-relaxed">{step.desc}</p>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ──── PRICING ──── */}
+      <section className="py-24 md:py-32 bg-background" id="pricing">
+        <div className="max-w-7xl mx-auto px-5">
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-80px" }} variants={stagger}>
+            <motion.div variants={fadeUp} className="mb-14 text-center">
+              <div className="inline-flex items-center gap-2 mb-4 px-3 py-1 bg-primary/10 rounded-full text-xs font-semibold text-primary tracking-wide uppercase">
+                <Sparkles className="w-3 h-3" /> {tx.pricingTag}
+              </div>
+              <h2
+                className="font-display font-black uppercase text-foreground whitespace-pre-line"
+                style={{ fontSize: "clamp(2.8rem, 7vw, 6rem)", lineHeight: "0.95", letterSpacing: "-0.02em" }}
+              >
+                {tx.pricingH}
+              </h2>
+              <p className="text-muted-foreground mt-3 text-base">{tx.pricingSub}</p>
+            </motion.div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-5 max-w-4xl mx-auto">
+              {tx.plans.map((plan, i) => (
+                <motion.div
+                  key={i}
+                  variants={fadeUp}
+                  className={`relative flex flex-col rounded-2xl p-7 border transition-all duration-300 ${
+                    plan.badge
+                      ? "bg-primary text-white border-primary shadow-lg shadow-primary/20 scale-[1.02]"
+                      : "bg-card border-border hover:border-primary/30 hover:shadow-md"
+                  }`}
+                  data-testid={`card-pricing-${i}`}
+                >
+                  {plan.badge && (
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2">
+                      <span className="bg-foreground text-background text-xs font-bold px-4 py-1 rounded-full tracking-wide uppercase">{plan.badge}</span>
+                    </div>
+                  )}
+                  <h3 className={`font-display font-black text-2xl uppercase mb-1 ${plan.badge ? "text-white" : "text-foreground"}`}>{plan.name}</h3>
+                  <p className={`text-sm mb-7 ${plan.badge ? "text-white/70" : "text-muted-foreground"}`}>{plan.desc}</p>
+                  <div className={`border-b mb-7 ${plan.badge ? "border-white/20" : "border-border"}`} />
+                  <ul className="space-y-3 mb-8 flex-grow">
+                    {plan.features.map((feat, j) => (
+                      <li key={j} className={`flex items-start gap-2.5 text-sm ${plan.badge ? "text-white/80" : "text-muted-foreground"}`}>
+                        <span className={`mt-0.5 w-4 h-4 rounded-full flex-shrink-0 flex items-center justify-center text-xs font-bold ${plan.badge ? "bg-white/20 text-white" : "bg-primary/15 text-primary"}`}>✓</span>
+                        {feat}
+                      </li>
+                    ))}
+                  </ul>
+                  <Button
+                    variant={plan.badge ? "secondary" : "outline"}
+                    className={`w-full rounded-full font-semibold h-11 ${plan.badge ? "bg-white text-primary hover:bg-white/90" : "border-foreground/20 hover:border-primary hover:text-primary"}`}
+                    data-testid={`button-pricing-${i}`}
+                  >
+                    {tx.inquire}
+                  </Button>
+                </motion.div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ──── CTA BAND ──── */}
+      <section className="section-red py-20">
+        <div className="max-w-7xl mx-auto px-5 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div>
+            <h2 className="font-display font-black uppercase text-white text-balance" style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)", lineHeight: 0.95 }}>
+              {isAr ? "جاهز تنمو؟" : "Ready to\ngrow?"}
+            </h2>
+            <p className="text-white/70 mt-3 text-base">{isAr ? "تحدث مع فريقنا اليوم." : "Talk to our team today."}</p>
+          </div>
+          <a href="mailto:info@nxtmedia.com">
+            <Button size="lg" variant="secondary" className="rounded-full h-13 px-8 font-semibold bg-white text-primary hover:bg-white/90 shrink-0" style={{ height: "52px" }} data-testid="button-cta-band">
+              {isAr ? "ابدأ الآن" : "Let's Go"} <ArrowUpRight className="w-4 h-4 ml-1.5" />
+            </Button>
+          </a>
+        </div>
+      </section>
+
+      {/* ──── FOOTER ──── */}
+      <footer className="section-dark pt-16 pb-10" id="contact">
+        <div className="max-w-7xl mx-auto px-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
+            <div className="lg:col-span-2">
+              <Link href="/" className="inline-block mb-5" data-testid="link-footer-logo">
+                <img src={logoImg} alt="NXT Media" className="h-9 w-auto object-contain" />
+              </Link>
+              <p className="text-sm text-white/50 max-w-sm mb-7 leading-relaxed">{tx.footerLine}</p>
+              <a href="mailto:info@nxtmedia.com">
+                <Button className="rounded-full h-11 px-6 font-semibold" data-testid="button-footer-cta">
+                  {tx.footerCta} <ArrowUpRight className="w-4 h-4 ml-1" />
+                </Button>
+              </a>
             </div>
 
             <div>
-              <h4 className="text-white font-semibold mb-5 text-sm tracking-wide uppercase">{tx.contactTitle}</h4>
-              <ul className="space-y-4 text-sm text-muted-foreground">
-                <li className="flex items-center gap-3">
-                  <Mail className="w-4 h-4 text-primary shrink-0" />
+              <h4 className="text-white font-semibold mb-5 text-xs tracking-widest uppercase opacity-60">{tx.contactTitle}</h4>
+              <ul className="space-y-3.5 text-sm text-white/50">
+                <li className="flex items-center gap-2.5">
+                  <Mail className="w-3.5 h-3.5 text-primary shrink-0" />
                   <a href="mailto:info@nxtmedia.com" className="hover:text-white transition-colors">info@nxtmedia.com</a>
                 </li>
-                <li className="flex items-center gap-3">
-                  <Phone className="w-4 h-4 text-primary shrink-0" />
+                <li className="flex items-center gap-2.5">
+                  <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
                   <a href="tel:+12092096276" className="hover:text-white transition-colors">+1 (209) 209 6276</a>
                 </li>
-                <li className="flex items-start gap-3">
-                  <MapPin className="w-4 h-4 text-primary shrink-0 mt-0.5" />
-                  <span>125 S 10th St, Santa Paula, CA 93060</span>
+                <li className="flex items-start gap-2.5">
+                  <MapPin className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
+                  <span>125 S 10th St, Santa Paula, CA</span>
                 </li>
               </ul>
             </div>
 
             <div>
-              <h4 className="text-white font-semibold mb-5 text-sm tracking-wide uppercase">{tx.servicesFootTitle}</h4>
-              <ul className="space-y-3 text-sm text-muted-foreground">
+              <h4 className="text-white font-semibold mb-5 text-xs tracking-widest uppercase opacity-60">{tx.servicesFootTitle}</h4>
+              <ul className="space-y-2.5 text-sm text-white/50">
                 {tx.footerServices.map((s, i) => (
-                  <li key={i}>
-                    <a href="#services" className="hover:text-primary transition-colors">{s}</a>
-                  </li>
+                  <li key={i}><a href="#services" className="hover:text-primary transition-colors">{s}</a></li>
                 ))}
               </ul>
             </div>
           </div>
 
-          <div className="border-t border-white/8 pt-8 flex flex-col md:flex-row items-center justify-between gap-5 text-sm text-muted-foreground">
+          <div className="border-t border-white/8 pt-7 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/40">
             <p>{tx.copyright}</p>
-            <div className="flex items-center gap-6">
-              <a
-                href="https://www.instagram.com/nxtmediadigital"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-primary transition-colors"
-                data-testid="link-instagram"
-              >
-                <Instagram className="w-4 h-4" />
-              </a>
+            <div className="flex items-center gap-4">
+              <a href="https://www.instagram.com/nxtmediadigital" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-instagram"><Instagram className="w-4 h-4" /></a>
               <a href="#" className="hover:text-primary transition-colors" data-testid="link-linkedin"><Linkedin className="w-4 h-4" /></a>
               <a href="#" className="hover:text-primary transition-colors" data-testid="link-facebook"><Facebook className="w-4 h-4" /></a>
               <a href="#" className="hover:text-primary transition-colors" data-testid="link-twitter"><Twitter className="w-4 h-4" /></a>
             </div>
-            <div className="flex gap-6">
+            <div className="flex gap-5">
               <a href="#" className="hover:text-white transition-colors">{tx.privacy}</a>
               <a href="#" className="hover:text-white transition-colors">{tx.terms}</a>
             </div>
