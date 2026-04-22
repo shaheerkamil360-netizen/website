@@ -1,19 +1,28 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "wouter";
 import { motion, AnimatePresence } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   ArrowRight, ArrowUpRight, Mail, MapPin, Phone,
-  Instagram, Linkedin, Facebook, Twitter,
+  Instagram, Linkedin, Facebook, Youtube,
   TrendingUp, Users, Search, PenTool, Megaphone,
-  Globe, Star, BarChart3, Zap, Menu, X, Sparkles
+  Globe, Star, BarChart3, Zap, Menu, X, Sparkles, ChevronLeft, ChevronRight
 } from "lucide-react";
+
+function TikTokIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.27 8.27 0 004.84 1.56V6.8a4.85 4.85 0 01-1.07-.11z"/>
+    </svg>
+  );
+}
 import logoImg from "@assets/nxtmedia_logo-06_1776359986876.png";
 import brassMonkeyImg from "@/assets/brass-monkey.png";
 import nexusImg from "@/assets/nexus.png";
 import auraPayImg from "@/assets/aura-pay.png";
 import trinityLogo from "@/assets/clients/trinity-staffing-nobg.png";
 import ampLogo from "@/assets/clients/amp-motor-tech-nobg.png";
+import solitLogo from "@/assets/clients/solit-pk.png";
 
 type Lang = "en" | "ar";
 
@@ -145,6 +154,8 @@ const t = {
 export default function Home() {
   const [lang, setLang] = useState<Lang>("en");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [slideIdx, setSlideIdx] = useState(0);
+  const sliderRef = useRef<HTMLDivElement>(null);
   const isAr = lang === "ar";
   const tx = t[lang];
   const marqueeItems = isAr ? MARQUEE_ITEMS_AR : MARQUEE_ITEMS_EN;
@@ -322,63 +333,71 @@ export default function Home() {
       </div>
 
       {/* ──── TRUSTED BY ──── */}
-      <section className="py-16 md:py-20 bg-background border-b border-border" id="clients">
-        <div className="max-w-7xl mx-auto px-5">
-          <motion.div
-            initial="hidden" whileInView="visible" viewport={{ once: true, margin: "-60px" }} variants={stagger}
-          >
-            <motion.p variants={fadeUp} className="text-center text-xs font-semibold tracking-widest uppercase text-muted-foreground mb-10">
-              {isAr ? "عملاؤنا الموثوق بهم" : "Trusted by brands we're proud to work with"}
-            </motion.p>
+      <section className="py-14 md:py-18 bg-background border-b border-border overflow-hidden" id="clients">
+        <div className="max-w-7xl mx-auto px-5 mb-9">
+          <p className="text-center text-xs font-semibold tracking-widest uppercase text-muted-foreground">
+            {isAr ? "عملاؤنا الموثوق بهم" : "Trusted by brands we're proud to grow"}
+          </p>
+        </div>
 
-            <motion.div variants={fadeUp} className="flex flex-col sm:flex-row items-center justify-center gap-8 md:gap-16 flex-wrap">
+        {/* Slow scrolling client strip */}
+        <div className="overflow-hidden">
+          <div className={isAr ? "marquee-track-rtl" : "marquee-track"} style={{ animationDuration: "32s" }}>
+            {[...Array(2)].flatMap((_, rep) => [
 
-              {/* Trinity Staffing Solutions */}
-              <a
-                href="https://trinitystaffingsolution.com/" target="_blank" rel="noopener noreferrer"
-                className="group flex items-center gap-3 opacity-60 hover:opacity-100 transition-all duration-300 hover:scale-105"
-                data-testid="client-trinity"
-                title="Trinity Staffing Solutions LLC"
-              >
-                <img
-                  src={trinityLogo}
-                  alt="Trinity Staffing Solutions"
-                  className="h-10 md:h-12 w-auto object-contain"
-                  style={{ filter: "brightness(0) invert(0.1)" }}
-                />
-              </a>
+              /* ── Trinity Staffing Solutions ── */
+              <a key={`trinity-${rep}`} href="https://trinitystaffingsolution.com/" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 mx-10 opacity-50 hover:opacity-90 transition-opacity duration-300 group" data-testid="client-trinity">
+                <img src={trinityLogo} alt="Trinity Staffing Solutions"
+                  className="h-9 w-auto object-contain" style={{ filter: "brightness(0) invert(0.1)" }} />
+              </a>,
 
-              <div className="hidden sm:block w-px h-10 bg-border" aria-hidden="true" />
+              /* ── AMP Motor Tech ── */
+              <a key={`amp-${rep}`} href="https://ampmotortech.com/" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-3 mx-10 opacity-50 hover:opacity-90 transition-opacity duration-300" data-testid="client-amp">
+                <img src={ampLogo} alt="AMP Motor Technologies"
+                  className="h-9 w-auto object-contain" style={{ filter: "brightness(0) invert(0.1)" }} />
+                <span className="font-display font-bold text-sm uppercase tracking-widest text-foreground/60 leading-tight whitespace-nowrap">AMP Motor<br/>Technologies</span>
+              </a>,
 
-              {/* AMP Motor Technologies */}
-              <a
-                href="https://ampmotortech.com/" target="_blank" rel="noopener noreferrer"
-                className="group flex items-center gap-3 opacity-60 hover:opacity-100 transition-all duration-300 hover:scale-105"
-                data-testid="client-amp"
-                title="AMP Motor Technologies"
-              >
-                <img
-                  src={ampLogo}
-                  alt="AMP Motor Technologies"
-                  className="h-10 md:h-12 w-auto object-contain"
-                  style={{ filter: "brightness(0) invert(0.1)" }}
-                />
-                <span className="font-display font-bold text-base md:text-lg uppercase tracking-wide text-foreground/70 group-hover:text-foreground transition-colors leading-tight">
-                  AMP Motor<br />Technologies
+              /* ── Solit PK ── */
+              <a key={`solit-${rep}`} href="https://solitpk.com/" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center mx-10 opacity-50 hover:opacity-90 transition-opacity duration-300" data-testid="client-solit">
+                <img src={solitLogo} alt="Solit PK"
+                  className="h-9 w-auto object-contain" style={{ filter: "brightness(0) invert(0.1)" }} />
+              </a>,
+
+              /* ── The Dumpling House PK ── */
+              <a key={`dumpling-${rep}`} href="https://www.instagram.com/thedumplinghouse.pk/" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 mx-10 opacity-50 hover:opacity-90 transition-opacity duration-300" data-testid="client-dumpling">
+                <span className="w-8 h-8 rounded-full bg-foreground/8 flex items-center justify-center">
+                  <Instagram className="w-4 h-4 text-foreground/60" />
                 </span>
-              </a>
+                <span className="font-display font-bold text-sm uppercase tracking-widest text-foreground/60 whitespace-nowrap">The Dumpling<br/>House PK</span>
+              </a>,
 
-              <div className="hidden sm:block w-px h-10 bg-border" aria-hidden="true" />
+              /* ── Muneeb Electronics ── */
+              <a key={`muneeb-${rep}`} href="https://www.instagram.com/muneeb.electronics/" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 mx-10 opacity-50 hover:opacity-90 transition-opacity duration-300" data-testid="client-muneeb">
+                <span className="w-8 h-8 rounded-full bg-foreground/8 flex items-center justify-center">
+                  <Instagram className="w-4 h-4 text-foreground/60" />
+                </span>
+                <span className="font-display font-bold text-sm uppercase tracking-widest text-foreground/60 whitespace-nowrap">Muneeb<br/>Electronics</span>
+              </a>,
 
-              {/* More coming — placeholder dot row */}
-              <div className="flex items-center gap-2 opacity-30">
-                {[0,1,2].map(i => (
-                  <span key={i} className="w-1.5 h-1.5 rounded-full bg-foreground/40" />
-                ))}
-              </div>
+              /* ── GenZone Gaming ── */
+              <a key={`genz-${rep}`} href="https://www.instagram.com/genzonegaming/" target="_blank" rel="noopener noreferrer"
+                className="inline-flex items-center gap-2.5 mx-10 opacity-50 hover:opacity-90 transition-opacity duration-300" data-testid="client-genz">
+                <span className="w-8 h-8 rounded-full bg-foreground/8 flex items-center justify-center">
+                  <Instagram className="w-4 h-4 text-foreground/60" />
+                </span>
+                <span className="font-display font-bold text-sm uppercase tracking-widest text-foreground/60 whitespace-nowrap">GenZone<br/>Gaming</span>
+              </a>,
 
-            </motion.div>
-          </motion.div>
+              /* divider */
+              <span key={`div-${rep}`} className="mx-6 text-foreground/15 text-xl select-none">✦</span>,
+            ])}
+          </div>
         </div>
       </section>
 
@@ -398,34 +417,98 @@ export default function Home() {
               </h2>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              {tx.services.map((svc, i) => {
-                const Icon = svc.icon;
-                return (
-                  <motion.div
-                    key={i}
-                    variants={fadeUp}
-                    whileHover={{ y: -4 }}
-                    transition={{ duration: 0.2 }}
-                    className="group relative bg-card border border-border rounded-2xl p-6 flex flex-col gap-4 hover:border-primary/40 hover:shadow-md transition-all duration-300 cursor-pointer overflow-hidden"
-                    data-testid={`card-service-${i}`}
+            {/* Slider track */}
+            <div className="relative">
+              <div
+                ref={sliderRef}
+                className="flex gap-5 overflow-x-auto scroll-smooth pb-2"
+                style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+              >
+                {tx.services.map((svc, i) => {
+                  const Icon = svc.icon;
+                  return (
+                    <motion.div
+                      key={i}
+                      variants={fadeUp}
+                      whileHover={{ y: -4 }}
+                      transition={{ duration: 0.2 }}
+                      className="group relative bg-card border border-border rounded-2xl p-6 flex flex-col gap-4 hover:border-primary/40 hover:shadow-md transition-all duration-300 overflow-hidden flex-shrink-0 w-[calc(100%-0px)] sm:w-[calc(50%-10px)] lg:w-[calc(33.333%-14px)]"
+                      data-testid={`card-service-${i}`}
+                    >
+                      <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-[60px] group-hover:bg-primary/10 transition-colors duration-300" />
+                      <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
+                        <Icon className="w-5 h-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-display font-bold text-lg uppercase text-foreground leading-tight mb-1.5">{svc.title}</h3>
+                        <p className="text-sm text-muted-foreground leading-relaxed">{svc.sub}</p>
+                      </div>
+                      <div className="mt-auto">
+                        <span className="text-primary text-xs font-semibold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
+                          {isAr ? "اعرف أكثر" : "Learn more"} <ArrowRight className="w-3 h-3" />
+                        </span>
+                      </div>
+                    </motion.div>
+                  );
+                })}
+              </div>
+
+              {/* Prev / Next */}
+              <div className="flex items-center justify-between mt-7">
+                {/* Dot indicators */}
+                <div className="flex gap-2">
+                  {Array.from({ length: Math.max(1, tx.services.length - 2) }).map((_, i) => (
+                    <button
+                      key={i}
+                      aria-label={`Go to slide ${i + 1}`}
+                      onClick={() => {
+                        const newIdx = i;
+                        setSlideIdx(newIdx);
+                        if (sliderRef.current) {
+                          const card = sliderRef.current.children[newIdx] as HTMLElement;
+                          card?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+                        }
+                      }}
+                      className={`h-1.5 rounded-full transition-all duration-300 ${slideIdx === i ? "w-6 bg-primary" : "w-1.5 bg-foreground/20"}`}
+                    />
+                  ))}
+                </div>
+
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => {
+                      const newIdx = Math.max(0, slideIdx - 1);
+                      setSlideIdx(newIdx);
+                      if (sliderRef.current) {
+                        const card = sliderRef.current.children[newIdx] as HTMLElement;
+                        card?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+                      }
+                    }}
+                    disabled={slideIdx === 0}
+                    className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground/60 hover:border-primary hover:text-primary disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                    aria-label="Previous"
+                    data-testid="button-slider-prev"
                   >
-                    <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-[60px] group-hover:bg-primary/10 transition-colors duration-300" />
-                    <div className="w-10 h-10 bg-primary/10 rounded-xl flex items-center justify-center text-primary">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <h3 className="font-display font-bold text-lg uppercase text-foreground leading-tight mb-1.5">{svc.title}</h3>
-                      <p className="text-sm text-muted-foreground leading-relaxed">{svc.sub}</p>
-                    </div>
-                    <div className="mt-auto">
-                      <span className="text-primary text-xs font-semibold flex items-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                        Learn more <ArrowRight className="w-3 h-3" />
-                      </span>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    onClick={() => {
+                      const newIdx = Math.min(tx.services.length - 1, slideIdx + 1);
+                      setSlideIdx(newIdx);
+                      if (sliderRef.current) {
+                        const card = sliderRef.current.children[newIdx] as HTMLElement;
+                        card?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
+                      }
+                    }}
+                    disabled={slideIdx >= tx.services.length - 3}
+                    className="w-10 h-10 rounded-full border border-border flex items-center justify-center text-foreground/60 hover:border-primary hover:text-primary disabled:opacity-30 disabled:cursor-not-allowed transition-all"
+                    aria-label="Next"
+                    data-testid="button-slider-next"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
             </div>
           </motion.div>
         </div>
@@ -629,11 +712,11 @@ export default function Home() {
                 </li>
                 <li className="flex items-center gap-2.5">
                   <Phone className="w-3.5 h-3.5 text-primary shrink-0" />
-                  <a href="tel:+12092096276" className="hover:text-white transition-colors">+1 (209) 209 6276</a>
+                  <a href="tel:+923713716883" className="hover:text-white transition-colors">+92 371 3716 883</a>
                 </li>
                 <li className="flex items-start gap-2.5">
                   <MapPin className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" />
-                  <span>125 S 10th St, Santa Paula, CA</span>
+                  <span>Office # 810, Zulekha Trade Center,<br />Sharfabad, Karachi, Pakistan</span>
                 </li>
               </ul>
             </div>
@@ -651,10 +734,11 @@ export default function Home() {
           <div className="border-t border-white/8 pt-7 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-white/40">
             <p>{tx.copyright}</p>
             <div className="flex items-center gap-4">
-              <a href="https://www.instagram.com/nxtmediadigital" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-instagram"><Instagram className="w-4 h-4" /></a>
-              <a href="#" className="hover:text-primary transition-colors" data-testid="link-linkedin"><Linkedin className="w-4 h-4" /></a>
-              <a href="#" className="hover:text-primary transition-colors" data-testid="link-facebook"><Facebook className="w-4 h-4" /></a>
-              <a href="#" className="hover:text-primary transition-colors" data-testid="link-twitter"><Twitter className="w-4 h-4" /></a>
+              <a href="https://www.instagram.com/nxtmediadigital" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-instagram" aria-label="Instagram"><Instagram className="w-4 h-4" /></a>
+              <a href="https://www.linkedin.com/company/nxt-mediaa" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-linkedin" aria-label="LinkedIn"><Linkedin className="w-4 h-4" /></a>
+              <a href="https://www.facebook.com/share/1EJvboLJPZ/" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-facebook" aria-label="Facebook"><Facebook className="w-4 h-4" /></a>
+              <a href="https://www.tiktok.com/@nxtmedia365" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-tiktok" aria-label="TikTok"><TikTokIcon className="w-4 h-4" /></a>
+              <a href="https://www.youtube.com/@nxtmedia365" target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors" data-testid="link-youtube" aria-label="YouTube"><Youtube className="w-4 h-4" /></a>
             </div>
             <div className="flex gap-5">
               <a href="#" className="hover:text-white transition-colors">{tx.privacy}</a>
