@@ -343,7 +343,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 w-full relative z-10 flex flex-col md:flex-row md:items-start gap-8 py-10 md:py-14">
 
           {/* Left: Text */}
-          <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col md:max-w-[460px] flex-shrink-0">
+          <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col md:max-w-[510px] flex-shrink-0">
             <motion.div variants={fadeUp} className="inline-flex self-start items-center gap-2 mb-8 px-4 py-2 bg-white/8 border border-white/10 rounded-full text-xs font-semibold text-white/80 tracking-wide" data-testid="badge-hero">
               <Sparkles className="w-3.5 h-3.5 text-primary"/>
               {tx.heroChip}
