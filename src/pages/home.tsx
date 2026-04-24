@@ -340,7 +340,7 @@ export default function Home() {
         <div className="absolute -top-60 -right-60 w-[700px] h-[700px] rounded-full bg-primary/8 blur-[140px] pointer-events-none" />
         <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-5 w-full relative z-10 grid grid-cols-1 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px] gap-10 md:gap-14 items-center py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-5 w-full relative z-10 grid grid-cols-1 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px] gap-8 md:gap-8 items-start py-10 md:py-14">
 
           {/* Left: Text */}
           <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col">
