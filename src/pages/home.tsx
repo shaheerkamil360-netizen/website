@@ -343,7 +343,7 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-5 w-full relative z-10 flex flex-col md:flex-row md:items-start gap-8 py-10 md:py-14">
 
           {/* Left: Text */}
-          <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col md:max-w-[510px] flex-shrink-0">
+          <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col md:max-w-[570px] flex-shrink-0">
             <motion.div variants={fadeUp} className="inline-flex self-start items-center gap-2 mb-8 px-4 py-2 bg-white/8 border border-white/10 rounded-full text-xs font-semibold text-white/80 tracking-wide" data-testid="badge-hero">
               <Sparkles className="w-3.5 h-3.5 text-primary"/>
               {tx.heroChip}
@@ -385,7 +385,7 @@ export default function Home() {
             initial={{opacity:0, scale:0.96, y:24}}
             animate={{opacity:1, scale:1, y:0}}
             transition={{duration:0.9, delay:0.35, ease:[0.25,0.46,0.45,0.94]}}
-            className="flex-shrink-0 w-[260px] lg:w-[280px] mx-auto md:mx-0"
+            className="flex-shrink-0 w-[260px] lg:w-[280px] mx-auto md:mx-0 md:ml-16 lg:ml-24"
           >
             {/* Phone frame outer shell */}
             <div className="relative w-full">
