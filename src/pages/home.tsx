@@ -250,15 +250,20 @@ export default function Home() {
     return () => { document.documentElement.dir = "ltr"; document.documentElement.lang = "en"; };
   }, [isAr]);
 
-  // Auto-advance service slider
+  const scrollSliderTo = (idx: number) => {
+    if (!sliderRef.current) return;
+    const card = sliderRef.current.children[idx] as HTMLElement;
+    if (card) {
+      sliderRef.current.scrollTo({ left: card.offsetLeft, behavior: "smooth" });
+    }
+  };
+
+  // Auto-advance service slider — scrolls the container, not the page
   useEffect(() => {
     const id = setInterval(() => {
       setSlideIdx(prev => {
         const next = prev >= maxSlide ? 0 : prev + 1;
-        if (sliderRef.current) {
-          const card = sliderRef.current.children[next] as HTMLElement;
-          card?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
-        }
+        scrollSliderTo(next);
         return next;
       });
     }, 3200);
@@ -268,10 +273,7 @@ export default function Home() {
   const navigateSlider = (dir: 1 | -1) => {
     const newIdx = Math.max(0, Math.min(maxSlide, slideIdx + dir));
     setSlideIdx(newIdx);
-    if (sliderRef.current) {
-      const card = sliderRef.current.children[newIdx] as HTMLElement;
-      card?.scrollIntoView({ behavior: "smooth", block: "nearest", inline: "start" });
-    }
+    scrollSliderTo(newIdx);
   };
 
   return (
@@ -338,7 +340,7 @@ export default function Home() {
         <div className="absolute -top-60 -right-60 w-[700px] h-[700px] rounded-full bg-primary/8 blur-[140px] pointer-events-none" />
         <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-5 w-full relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_300px] gap-10 lg:gap-20 items-center py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-5 w-full relative z-10 grid grid-cols-1 md:grid-cols-[1fr_240px] lg:grid-cols-[1fr_280px] xl:grid-cols-[1fr_300px] gap-8 md:gap-12 lg:gap-20 items-center py-16 md:py-20">
 
           {/* Left: Text */}
           <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col">
@@ -540,13 +542,7 @@ export default function Home() {
                 <div className="flex gap-2">
                   {Array.from({length: maxSlide + 1}).map((_,i)=>(
                     <button key={i} aria-label={`Slide ${i+1}`}
-                      onClick={()=>{
-                        setSlideIdx(i);
-                        if(sliderRef.current){
-                          const card=sliderRef.current.children[i] as HTMLElement;
-                          card?.scrollIntoView({behavior:"smooth",block:"nearest",inline:"start"});
-                        }
-                      }}
+                      onClick={()=>{ setSlideIdx(i); scrollSliderTo(i); }}
                       className={`h-1.5 rounded-full transition-all duration-300 ${slideIdx===i?"w-6 bg-primary":"w-1.5 bg-foreground/20"}`}
                     />
                   ))}
