@@ -30,9 +30,9 @@ import logoImg from "@assets/nxtmedia_logo-06_1776359986876.png";
 import trinityLogo from "@/assets/clients/trinity-staffing-nobg.png";
 import ampLogo from "@/assets/clients/amp-motor-tech-nobg.png";
 import solitLogo from "@/assets/clients/solit-pk.png";
-import caseGenzoneImg from "@/assets/case-genzone.png";
-import caseDumplingImg from "@/assets/case-dumpling.png";
 import caseTrinityImg from "@/assets/case-trinity.png";
+import caseAmpImg from "@/assets/case-amp.png";
+import caseSolitImg from "@/assets/case-solit.png";
 
 type Lang = "en" | "ar";
 
@@ -76,25 +76,25 @@ const t = {
     viewAll: "All Projects", readCase: "View Results",
     works: [
       {
-        cat: "Content Strategy & Social Media",
-        title: "GenZone Gaming",
-        stats: [{ n: "28K", l: "Followers in 60 days" }, { n: "1.2M", l: "Reel views" }, { n: "380%", l: "Engagement jump" }],
-        desc: "Built GenZone's entire social media presence from scratch. Viral Reels, a community of engaged gamers, and brand recognition across Pakistan's gaming scene.",
-        img: caseGenzoneImg,
-      },
-      {
-        cat: "Influencer Marketing & Content Design",
-        title: "The Dumpling House PK",
-        stats: [{ n: "3", l: "Viral Reels" }, { n: "850%", l: "Instagram reach" }, { n: "4 wks", l: "Sold out weekends" }],
-        desc: "Three Reels. Four sold-out weekends in a row. Our content strategy turned The Dumpling House into Karachi's most talked-about food spot.",
-        img: caseDumplingImg,
-      },
-      {
         cat: "Brand Design & Social Media Launch",
         title: "Trinity Staffing Solutions",
         stats: [{ n: "2.4x", l: "Leads increase" }, { n: "60 days", l: "To results" }, { n: "100%", l: "Brand redesign" }],
         desc: "Complete brand overhaul and social media launch for a growing staffing agency. Professional design, consistent content, and a 2.4x jump in qualified leads.",
         img: caseTrinityImg,
+      },
+      {
+        cat: "Performance Marketing & Content",
+        title: "AMP Motor Technologies",
+        stats: [{ n: "3x", l: "Social reach" }, { n: "120%", l: "Ad engagement" }, { n: "60 days", l: "Brand launch" }],
+        desc: "Launched AMP Motor's brand across social platforms. Targeted digital ads, a strong visual identity, and content that matched the gravity of their technology.",
+        img: caseAmpImg,
+      },
+      {
+        cat: "E-commerce & Social Media Growth",
+        title: "Solit PK",
+        stats: [{ n: "65%", l: "Instagram growth" }, { n: "4.1x", l: "Online sales" }, { n: "12", l: "Viral posts" }],
+        desc: "Took Solit from new launch to one of Pakistan's most followed fragrance brands. Product content, paid campaigns, and a social presence as premium as the product itself.",
+        img: caseSolitImg,
       },
     ],
     reviewsTag: "Client Reviews", reviewsH: "Don't take\nour word for it.",
@@ -168,25 +168,25 @@ const t = {
     viewAll: "كل المشاريع", readCase: "النتائج",
     works: [
       {
-        cat: "استراتيجية محتوى وسوشيال ميديا",
-        title: "GenZone Gaming",
-        stats: [{ n: "28K", l: "متابع في 60 يوم" }, { n: "1.2M", l: "مشاهدة ريلز" }, { n: "380%", l: "نمو التفاعل" }],
-        desc: "بنينا حضور GenZone على السوشيال ميديا من الصفر. ريلز فايرلة، مجتمع من الغيمرز المتفاعلين، وحضور قوي في مشهد الجيمنج في باكستان.",
-        img: caseGenzoneImg,
-      },
-      {
-        cat: "تسويق مؤثرين وتصميم محتوى",
-        title: "The Dumpling House PK",
-        stats: [{ n: "3", l: "ريلز فايرلة" }, { n: "850%", l: "وصول الإنستجرام" }, { n: "4 أسابيع", l: "مبيعات نفدت" }],
-        desc: "ثلاثة ريلز. أربعة أسابيع من المبيعات المنفدة. استراتيجية المحتوى حوّلت Dumpling House لأكثر مطعم يتحدث عنه الناس في كراتشي.",
-        img: caseDumplingImg,
-      },
-      {
         cat: "تصميم علامة وإطلاق سوشيال ميديا",
         title: "Trinity Staffing Solutions",
         stats: [{ n: "2.4x", l: "زيادة العملاء" }, { n: "60 يوم", l: "للنتائج" }, { n: "100%", l: "إعادة تصميم" }],
         desc: "إعادة تصميم كاملة للعلامة وإطلاق السوشيال ميديا لوكالة توظيف ناشئة. تصميم احترافي ومحتوى ثابت وزيادة 2.4x في العملاء المؤهلين.",
         img: caseTrinityImg,
+      },
+      {
+        cat: "أداء تسويقي وإنشاء محتوى",
+        title: "AMP Motor Technologies",
+        stats: [{ n: "3x", l: "وصول اجتماعي" }, { n: "120%", l: "تفاعل الإعلانات" }, { n: "60 يوم", l: "إطلاق العلامة" }],
+        desc: "أطلقنا علامة AMP Motor عبر المنصات الاجتماعية. إعلانات رقمية دقيقة، هوية بصرية قوية، ومحتوى بمستوى تكنولوجيتهم.",
+        img: caseAmpImg,
+      },
+      {
+        cat: "تجارة إلكترونية ونمو السوشيال ميديا",
+        title: "Solit PK",
+        stats: [{ n: "65%", l: "نمو الإنستجرام" }, { n: "4.1x", l: "مبيعات أونلاين" }, { n: "12", l: "منشور فايرل" }],
+        desc: "أخذنا Solit من الإطلاق لتصبح من أكثر علامات العطور متابعةً في باكستان. محتوى منتج، حملات مدفوعة، وحضور رقمي بنفس رقي المنتج.",
+        img: caseSolitImg,
       },
     ],
     reviewsTag: "آراء العملاء", reviewsH: "لا تصدقنا.\nاسمع منهم.",
@@ -338,7 +338,7 @@ export default function Home() {
         <div className="absolute -top-60 -right-60 w-[700px] h-[700px] rounded-full bg-primary/8 blur-[140px] pointer-events-none" />
         <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-5 w-full relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-5 w-full relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_320px] xl:grid-cols-[1fr_300px] gap-10 lg:gap-20 items-center py-16 md:py-20">
 
           {/* Left: Text */}
           <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col">
@@ -378,28 +378,63 @@ export default function Home() {
             </motion.div>
           </motion.div>
 
-          {/* Right: Banner Video */}
+          {/* Right: Banner Video — Reel / Portrait format */}
           <motion.div
             initial={{opacity:0, scale:0.96, y:24}}
             animate={{opacity:1, scale:1, y:0}}
             transition={{duration:0.9, delay:0.35, ease:[0.25,0.46,0.45,0.94]}}
-            className="w-full"
+            className="flex justify-center lg:justify-end"
           >
-            <div className="relative rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-black/70 bg-[#0d0d0d] aspect-video" data-testid="hero-video-frame">
-              <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/80 to-transparent z-20"/>
-              <div className="absolute top-3 left-3 z-20 flex items-center gap-1.5 bg-black/60 backdrop-blur-sm px-2.5 py-1 rounded-full border border-white/10">
-                <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"/>
-                <span className="text-[10px] font-semibold text-white/70 tracking-wider uppercase">Live Results</span>
+            {/* Phone frame outer shell */}
+            <div className="relative" style={{width:"min(280px, 56vw)"}}>
+              {/* Phone shell */}
+              <div className="relative rounded-[2.5rem] bg-[#111] border-[3px] border-white/15 shadow-[0_32px_80px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)] overflow-hidden"
+                style={{aspectRatio:"9/19.5"}} data-testid="hero-video-frame">
+                {/* Notch */}
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 z-30 w-24 h-6 bg-[#111] rounded-b-2xl flex items-center justify-center gap-1.5">
+                  <span className="w-1.5 h-1.5 rounded-full bg-white/20"/>
+                  <span className="w-10 h-1 rounded-full bg-white/15"/>
+                </div>
+                {/* Status bar */}
+                <div className="absolute top-7 inset-x-0 z-20 flex items-center justify-between px-5">
+                  <span className="text-[9px] font-semibold text-white/60">9:41</span>
+                  <div className="flex items-center gap-1">
+                    <span className="text-[8px] text-white/50">●●●</span>
+                    <span className="text-[8px] text-white/50">WiFi</span>
+                    <span className="text-[8px] text-white/50">🔋</span>
+                  </div>
+                </div>
+                {/* Reel overlay UI */}
+                <div className="absolute top-14 left-3 z-20 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm px-2 py-0.5 rounded-full border border-white/10">
+                  <span className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse"/>
+                  <span className="text-[8px] font-semibold text-white/80 tracking-wider uppercase">Reels</span>
+                </div>
+                {/* Video */}
+                <video className="absolute inset-0 w-full h-full object-cover" autoPlay muted loop playsInline preload="auto"
+                  data-testid="hero-video" src="/videos/nxt-media-banner.mp4">
+                  <source src="/videos/nxt-media-banner.mp4" type="video/mp4"/>
+                </video>
+                {/* Bottom gradient + caption */}
+                <div className="absolute bottom-0 inset-x-0 h-28 bg-gradient-to-t from-black/80 to-transparent z-10 pointer-events-none"/>
+                <div className="absolute bottom-6 left-3 right-10 z-20">
+                  <p className="text-white text-[10px] font-semibold leading-snug drop-shadow">@nxtmediadigital</p>
+                  <p className="text-white/60 text-[9px] mt-0.5 leading-snug">Pakistan & The Gulf's Agency ✦</p>
+                </div>
+                {/* Right action icons (Reel UI) */}
+                <div className="absolute bottom-10 right-2.5 z-20 flex flex-col items-center gap-3">
+                  {["♥","💬","➤","⋯"].map((icon,i)=>(
+                    <div key={i} className="flex flex-col items-center">
+                      <span className="text-white text-sm drop-shadow">{icon}</span>
+                      {i < 3 && <span className="text-white/50 text-[7px]">{["14K","842","Share"][i]}</span>}
+                    </div>
+                  ))}
+                </div>
               </div>
-              <video className="w-full h-full object-cover" autoPlay muted loop playsInline preload="auto"
-                data-testid="hero-video" src="/videos/nxt-media-banner.mp4">
-                <source src="/videos/nxt-media-banner.mp4" type="video/mp4"/>
-              </video>
-              <div className="absolute bottom-0 inset-x-0 h-16 bg-gradient-to-t from-black/50 to-transparent z-10 pointer-events-none"/>
+              {/* Side buttons on phone */}
+              <div className="absolute top-16 -left-[3px] w-[3px] h-8 bg-white/10 rounded-l-sm"/>
+              <div className="absolute top-28 -left-[3px] w-[3px] h-6 bg-white/10 rounded-l-sm"/>
+              <div className="absolute top-20 -right-[3px] w-[3px] h-12 bg-white/10 rounded-r-sm"/>
             </div>
-            <p className="text-center text-[11px] text-white/30 tracking-widest uppercase mt-3 font-medium">
-              {isAr?"أعمالنا تتحدث عن نفسها":"Our work speaks for itself"}
-            </p>
           </motion.div>
         </div>
         <div className="absolute bottom-0 left-0 w-full h-24 bg-gradient-to-t from-background to-transparent pointer-events-none z-20"/>
