@@ -340,7 +340,7 @@ export default function Home() {
         <div className="absolute -top-60 -right-60 w-[700px] h-[700px] rounded-full bg-primary/8 blur-[140px] pointer-events-none" />
         <div className="absolute -bottom-20 -left-20 w-[400px] h-[400px] rounded-full bg-primary/5 blur-[100px] pointer-events-none" />
 
-        <div className="max-w-7xl mx-auto px-5 w-full relative z-10 grid grid-cols-1 md:grid-cols-[1fr_auto] gap-8 md:gap-12 lg:gap-16 items-center py-16 md:py-20">
+        <div className="max-w-7xl mx-auto px-5 w-full relative z-10 grid grid-cols-1 md:grid-cols-[1fr_260px] lg:grid-cols-[1fr_300px] gap-10 md:gap-14 items-center py-16 md:py-20">
 
           {/* Left: Text */}
           <motion.div initial="hidden" animate="visible" variants={stagger} className="flex flex-col">
@@ -387,8 +387,8 @@ export default function Home() {
             transition={{duration:0.9, delay:0.35, ease:[0.25,0.46,0.45,0.94]}}
             className="flex justify-center md:justify-end"
           >
-            {/* Phone frame outer shell — fixed width so aspect ratio is predictable */}
-            <div className="relative" style={{width:"clamp(180px, 22vw, 240px)"}}>
+            {/* Phone frame outer shell — fills the grid column */}
+            <div className="relative w-full">
               {/* Phone shell */}
               <div className="relative rounded-[2.4rem] bg-[#111] border-[3px] border-white/15 shadow-[0_32px_80px_rgba(0,0,0,0.7),0_0_0_1px_rgba(255,255,255,0.05)] overflow-hidden"
                 style={{aspectRatio:"9/16"}} data-testid="hero-video-frame">
